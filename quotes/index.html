@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote follow-up · RuleBench Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5ee;color:#153a35;font:20px/1.35 "Segoe UI",Arial,sans-serif}
+main{width:min(1112px,92%);margin:3.6vh auto}
+header,footer,.metric,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-weight:650;font-size:17px}
+.logo:before{content:'↳';display:inline-block;background:#204f47;border-radius:8px;color:#dcfc9e;padding:1px 8px 4px;margin-right:10px}
+aside{font-weight:500;color:#456359}
+h1{font-size:clamp(28px,3.8vw,52px);letter-spacing:-.043em;font-weight:650;line-height:1.04;margin:22px 0 11px}
+p{margin:0 0 20px;color:#456359}
+.grid{display:grid;grid-template-columns:1fr 30%;gap:20px}
+.events{border:1px solid #d6dfd3;border-radius:16px;overflow:hidden;background:white}
+.row{display:grid;grid-template-columns:18% 44% 38%;align-items:center;padding:0 22px;min-height:53px;border-top:1px solid #e8eee8}
+.row.heading{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#637369;background:#f9fbf7;border:0;min-height:44px}
+.row.active{background:#e5f4ce}
+.row b{font-size:18px;font-weight:650}
+.row i{font-style:normal;color:#667970}
+.row em{font-size:18px;font-weight:600;font-style:normal}
+.Stop{color:#953d29}.Hold,.Skip{color:#775318}.Queue{color:#096544}
+.panel{display:flex;flex-direction:column;background:#113f38;color:#fcfffd;border-radius:16px;padding:25px}
+.panel small{color:#c3dcd4;font-weight:500;font-size:17px}
+.number{color:#d5fa8d;font-size:72px;font-weight:600;line-height:1.18}
+.metric{border-top:1px solid #ffffff36;padding:13px 0;font-size:19px}
+#result{color:#e0f6e5;font-size:19px;padding:6px 0 20px;margin-top:3px;min-height:84px}
+button{color:#123d35;background:#dcfb97;font:650 19px "Segoe UI",Arial,sans-serif;cursor:pointer;width:100%;margin-top:auto;border-radius:10px;border:none;padding:14px}
+button:hover{background:#edffc7}button:focus-visible{outline:3px solid white;outline-offset:3px}
+footer{color:#526a5c;font-size:16px;margin-top:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.row{font-size:17px}.panel{padding:18px}.number{font-size:48px}.row em,.row b{font-size:16px}.metric{padding:6px 0}#result{min-height:0}footer{flex-wrap:wrap}}
+@media(max-width:560px){body{font-size:16px}header,.row b,.row em,.row,footer{font-size:14px}.row{grid-template-columns:18% 43% 39%;padding:0 8px;min-height:57px}.row.heading{font-size:11px}aside{text-align:right}main{width:94%}.logo:before{display:none}}
+</style>
+<main>
+<header><span class="logo">RuleBench Studio</span><aside>Local simulation &nbsp; / &nbsp; Synthetic quotes</aside></header>
+<h1>Which quotes still need a reminder?</h1>
+<p>Check for a reply or booking just before reserving a follow-up. Skip a repeat request.</p>
+<div class="grid">
+<section class="events" aria-label="Decisions">
+<div class="row heading"><span>Quote</span><span>Latest event</span><span>Decision</span></div>
+<div id="items"></div>
+</section>
+<section class="panel" aria-label="Results" aria-live="polite">
+<small>Reminders queued</small>
+<div class="number" id="queued">0</div>
+<div id="result">The first reminder is due. Run the seven checks.</div>
+<div class="metric">Checks run <strong id="done">0 / 7</strong></div>
+<div class="metric">Messages sent <strong>0</strong></div>
+<button id="go">Run checks &nbsp; →</button>
+</section>
+</div>
+<footer><span>One reservation per location, quote revision and reminder step.</span><span>No CRM or text service connected.</span></footer>
+</main>
+<script src="check.js"></script>
+<script>
+const now = Date.UTC(2026, 11, 1, 13)
+const base = { location:'north', revision:'1', step:'first', replied:false, booked:false,
+  optedOut:false, consent:true, state:'open', checked:now, due:now }
+const fixtures = [
+ ['Q-41','No reply, reminder due', {}, 'Quote 41 is open. Reserve its first reminder.'],
+ ['Q-41','Same event delivered twice', {}, 'A retry hits the same key. No second reservation.'],
+ ['Q-42','“Can you call me instead?”', {replied:true}, 'A reply ends the sequence, even without a booking.'],
+ ['Q-43','Appointment booked', {booked:true}, 'The visit is already booked. Stop the reminder.'],
+ ['Q-44','Quote accepted online', {state:'accepted'}, 'Acceptance also ends the sequence.'],
+ ['Q-45','Customer opted out', {optedOut:true}, 'An opt-out blocks further follow-up.'],
+ ['Q-46','CRM last checked 15m ago', {checked:now-900000}, 'Only Q-41 qualified. Check Q-46 again with fresh data.']
+]
+const $ = s=>document.querySelector(s)
+function reset() {
+  $('#items').innerHTML=fixtures.map(([id,event])=>'<div class="row"><b>'+id+'</b><span>'+event+'</span><i>Pending</i></div>').join('')
+  $('#queued').textContent='0'
+  $('#done').textContent='0 / '+fixtures.length
+}
+reset()
+$('#go').onclick=async function () {
+  this.disabled=true
+  this.textContent='Checking…'
+  reset()
+  const queue=new Set()
+  for (const [i,[quote,,change,explanation]] of fixtures.entries()) {
+    const row=$('#items').children[i]
+    const d=reserve({...base,quote,...change},now,queue)
+    row.lastElementChild.outerHTML='<em class="'+d.action+'">'+d.action+' · '+d.reason+'</em>'
+    row.classList.add('active')
+    $('#queued').textContent=queue.size
+    $('#done').textContent=(i+1)+' / '+fixtures.length
+    $('#result').textContent=explanation
+    await new Promise(resolve=>setTimeout(resolve,2500))
+    row.classList.remove('active')
+  }
+  this.disabled=false
+  this.textContent='Replay checks  ↻'
+}
+</script>
+</html>

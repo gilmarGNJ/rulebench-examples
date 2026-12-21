@@ -1,6 +1,12 @@
 # RuleBench examples
 
-Two small, independent engineering samples. Both use synthetic inputs and work without an account. They were built with AI assistance. Neither represents client work.
+Small, independent engineering samples built with AI assistance. They use synthetic inputs, work without an account and contain no client work.
+
+## Quote reminders
+
+[Run seven decisions](https://gilmargnj.github.io/rulebench-examples/quotes/) or open `quotes/index.html` locally. One open quote is due. A replay, a reply, a booking, an acceptance, an opt-out and a stale status each need a different response. The page never sends a message. Run `node quotes/test.cjs` to check the [decision rule](quotes/check.js), including 100 serial retries.
+
+This example assumes a single worker, a single follow-up channel, distinct revision IDs and a fresh snapshot of the relevant events. The 60-second freshness limit is illustrative. A real deployment must persist the unique reservation, recheck status before dispatch and reconcile an uncertain delivery before retrying. A previous opt-out must survive a new quote. Reloading this demo intentionally clears its memory.
 
 ## Engineering notes
 
