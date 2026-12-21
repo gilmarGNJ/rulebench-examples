@@ -480,23 +480,28 @@ Ready to run. Your output will appear here.</pre
             type: 'text/javascript',
           }),
         )
-        active = new Worker(path)
-        URL.revokeObjectURL(path)
-        active.onmessage = (ev) => {
-          print(String(ev.data).slice(0, 1500))
-          stop()
+        try {
+          active = new Worker(path)
+        } finally {
+          URL.revokeObjectURL(path)
         }
-        active.onerror = () => {
-          print(
+        const job = active
+        const finish = (text) => {
+          if (job !== active) return
+          stop()
+          print(text)
+        }
+        job.onmessage = (ev) => finish(String(ev.data).slice(0, 1500))
+        job.onerror = () => {
+          finish(
             'The browser blocked the example. Open this file in a current desktop browser.',
           )
-          stop()
         }
         timeoutId = setTimeout(() => {
-          stop()
-          print('Stopped after two seconds. Check for an endless loop.')
+          finish('Stopped after two seconds. Check for an endless loop.')
         }, 2000)
-        active.postMessage({ source, check })
+        print('Running…')
+        job.postMessage({ source, check })
       } catch {
         stop()
         print('This browser cannot run the editor. Open in a modern browser.')
