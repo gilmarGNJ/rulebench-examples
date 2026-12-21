@@ -2,6 +2,10 @@
 
 Small, independent engineering samples built with AI assistance. They use synthetic inputs, work without an account and contain no client work.
 
+## Estimation de l’entretien de locaux
+
+[Comparer deux fréquences](https://gilmargnj.github.io/rulebench-examples/entretien/) sur des données fictives. Pour 180 m² de bureaux, deux passages par semaine à 39,60 € sur 52 semaines donnent une moyenne de 343,20 € par mois. Changez la surface pour voir l’effet du minimum par visite ou passez à des horaires indéterminés pour suspendre le calcul. La démonstration ne demande ni adresse ni coordonnées.
+
 ## Quote reminders
 
 [Run seven decisions](https://gilmargnj.github.io/rulebench-examples/quotes/) or open `quotes/index.html` locally. One open quote is due. A replay, a reply, a booking, an acceptance, an opt-out and a stale status each need a different response. The page never sends a message. Run `node quotes/test.cjs` to check the [decision rule](quotes/check.js), including 100 serial retries.
