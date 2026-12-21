@@ -4,6 +4,12 @@ Small, independent engineering samples built with AI assistance. They use synthe
 
 If a demo helped you ship a fix or teach a class, you can [pay what you like for the examples via PayPal](https://paypal.me/gilmarnog). The examples remain free to try. This is optional support for RuleBench Studio’s work and does not order custom work or unlock the agency editor.
 
+## Commercial cleaning budget
+
+[Compare weekly schedules or prepare a survey brief](https://gilmargnj.github.io/rulebench-examples/cleaning/). Switch a floor area between square feet and square metres without changing the amount. The example uses an illustrative productivity rate, rounds labour up to the next 15 minutes and applies a minimum visit length. Choose a survey to keep prices out of the copied brief.
+
+For web agencies, a branded static file for one customer site with a supplied rate card is available for £45. [Ask about an adaptation](https://github.com/gilmarGNJ/rulebench-examples/issues/new?title=Commercial%20cleaning%20calculator%20enquiry) before paying. Include only technical requirements in public issues. Keep rates, names, email addresses and payment details private.
+
 ## Estimation de l’entretien de locaux
 
 [Comparer deux fréquences](https://gilmargnj.github.io/rulebench-examples/entretien/) sur des données fictives. Pour 180 m² de bureaux, deux passages par semaine à 39,60 € sur 52 semaines donnent une moyenne de 343,20 € par mois. Changez la surface pour voir l’effet du minimum par visite ou passez à des horaires indéterminés pour suspendre le calcul. La démonstration ne demande ni adresse ni coordonnées.

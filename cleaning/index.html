@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Commercial cleaning · Budget and survey brief</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#163b54;--ink:#172f39;--paper:#f5f6f2;--line:#d5deda;--quiet:#52676d;--lime:#d8f78b}
+body{margin:0;color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif;background:var(--paper)}
+main{max-width:1080px;padding:24px 24px 15px;margin:auto}
+header,.group,.value,.line,.actions,.choice label,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:22px;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px}
+#brand{overflow-wrap:anywhere;letter-spacing:-.02em;color:var(--accent);font-size:20px;display:flex;align-items:center;gap:11px}
+#brand svg{flex:none}
+#tag{font-size:13px;font-weight:600;color:var(--quiet);text-align:right}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.13;letter-spacing:-.043em;font-weight:680}
+.lead{margin:8px 0 23px;color:var(--quiet);font-size:17px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.inputs,aside{border-radius:20px;padding:26px;min-width:0}
+.inputs{background:white;border:1px solid var(--line)}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend,.group label,.time{font-size:15px;font-weight:650;display:block;margin-bottom:10px;padding:0}
+.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choice label{position:relative;cursor:pointer;flex-direction:column;justify-content:center;gap:6px;min-height:86px;padding:8px 2px;color:var(--quiet);border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;text-align:center}
+.choice input{position:absolute;width:1px;height:1px;opacity:0}
+.choice label:has(:checked){background:color-mix(in srgb,var(--accent) 6%,white);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.choice label:has(:focus-visible),:focus-visible{outline:3px solid #e19a40;outline-offset:3px}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.group{margin:18px 0 12px}.group label{margin:0}.value{gap:7px;color:var(--quiet)}
+input,select,button,a.cta{font:inherit;color:inherit}
+input[type=number],select{border-radius:9px;padding:9px 10px;background:white;border:1px solid #aebfba;color:var(--ink);font-weight:600;min-width:0}
+input[type=number]{width:104px;text-align:right}
+select{width:100%;font-size:15px;font-weight:500;min-height:43px}
+.time{margin:19px 0 7px}.choice.freq{grid-template-columns:repeat(5,1fr)}
+.freq label{min-height:42px;font-size:16px}
+#notice{font-size:14px;margin-top:8px;color:#972b0b}
+aside{background:var(--accent);color:white;display:flex;flex-direction:column}
+aside h2{color:#fff;font-size:17px;line-height:1.3;font-weight:550}
+#price{color:var(--lime);font-weight:650;font-size:clamp(32px,4.7vw,54px);letter-spacing:-.04em;line-height:1.1;margin:8px 0 7px;overflow-wrap:anywhere}
+#period{font-size:14px;margin-bottom:15px}
+.line{font-size:15px;align-items:flex-start;border-top:solid 1px #ffffff42;padding:11px 0}
+.line b{text-align:right;font-size:15px}
+#method{font-size:14px;color:#fff;padding:6px 0 16px}
+.actions{margin-top:auto;flex-wrap:wrap;gap:10px}
+button,a.cta{text-decoration:none;border:none;background:none;cursor:pointer;padding:0;display:inline-flex;justify-content:center;align-items:center;font-size:15px;font-weight:650}
+.cta,a.cta{background:var(--lime);color:#182d25;min-height:47px;width:100%;border-radius:10px;gap:8px;padding:11px}
+.cta:hover{filter:brightness(.93)}.cta:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}.tools{margin:18px 0 10px;align-items:flex-start}
+.tools p,footer{font-size:13px;color:var(--quiet);max-width:690px}
+.tools div{display:flex;gap:18px;flex-shrink:0;flex-wrap:wrap}
+.tools button{color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+textarea{width:100%;padding:12px;min-height:178px;font:inherit;border:1px solid var(--line)}
+#msg{font-size:14px;font-weight:600}
+@media(max-width:840px){main{padding:18px}.inputs,aside{padding:20px}.grid{grid-template-columns:1fr;gap:14px}.lead{font-size:16px;margin-bottom:16px}.tools,header{align-items:flex-start;flex-direction:column;gap:9px}#tag{text-align:left}.choice label{font-size:13px}#price{font-size:40px}}
+@media(max-width:420px){main{padding:12px}.inputs,aside{padding:15px}.choice{gap:5px}.choice label{font-size:12px}.freq label{font-size:16px}.value{gap:4px}input[type=number]{width:85px}.group label{font-size:14px}.line{gap:8px}.line,.line b{font-size:14px}}
+@media print{body{background:white}main{padding:0}.grid{display:block}.inputs{margin-bottom:16px}aside{background:white;color:var(--ink);border:1px solid var(--line)}.actions,.tools div,#summary,#msg{display:none!important}aside h2,#method,#price{color:var(--ink)}.choice label:has(:checked){border:2px solid black}.line{border-color:var(--line)}.tools p{display:block}}
+
+#unit{padding-left:7px;min-height:43px}#area{width:123px}
+@media(max-width:440px){.group{display:block}.group label{margin-bottom:5px}.value{justify-content:flex-start}.value input{flex:1}}
+</style>
+<main>
+<header><strong id="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 22 11 2h5L6 22zM9 22 19 2h5L14 22zM17 22l7-14v10l-2 4z"/></svg><span></span></strong><span id="tag"></span></header>
+<h1>How often should we clean?</h1>
+<p class="lead" id="lead"></p>
+<div class="grid">
+<section class="inputs" aria-label="Cleaning requirements">
+<fieldset><legend>Space to clean</legend>
+<div class="choice">
+<label><input name="space" value="0" type="radio" checked><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M3 25h22M6 25V3h13v22m0-14h4v14M10 8h1m3 0h1m-5 4h1m3 0h1m-5 4h1m3 0h1m-4 9v-5h3v5"/></svg>Office</label>
+<label><input name="space" value="1" type="radio"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M4 13v11h20V13M2 10l3-6h18l3 6q0 6-6 2-3 3-6 0-3 3-6 0-6 4-6-2zM9 24v-7h5v7m4-7h3m-11-7 1-6m7 6-1-6"/></svg>Shop</label>
+<label><input name="space" value="2" type="radio"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="m2 12 9-8 9 8M5 10v14h12V10m0-3 4-3 5 5m-2-2v17h-7m-8 0v-7h4v7m-3-12h2m9 2h.3m-.3 4h.3"/></svg>Shared areas</label>
+</div></fieldset>
+<div class="group"><label for="area">Floor area</label><div class="value"><input id="area" type="number" min="0.0001" max="10000000" required step="any" value="2000" inputmode="decimal" aria-label="Floor area"><select id="unit" aria-label="Area unit" style="width:76px"><option value="ft">ft²</option><option value="m">m²</option></select></div></div>
+<fieldset><legend>Visits per week</legend><div class="choice freq" id="freq"></div></fieldset>
+<label class="time" for="slot">Preferred time</label>
+<select id="slot"><option value="0">Daytime</option><option value="1">Outside opening hours</option><option value="2">To be agreed</option></select>
+<label class="time" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="survey" style="width:17px;height:17px"> Prepare a site visit brief without a price</label>
+<p id="notice" role="alert"></p>
+</section>
+<aside aria-label="Estimate">
+<div aria-live="polite" aria-atomic="true">
+<h2 id="title"></h2><p id="price"></p><p id="period"></p>
+<div class="line"><span>Area</span><b id="recap"></b></div>
+<div class="line"><span id="eachLabel"></span><b id="each"></b></div>
+<div class="line"><span id="diffLabel"></span><b id="diff"></b></div>
+<p id="method"></p>
+</div>
+<div class="actions">
+
+<button id="copy" type="button" class="cta">Copy survey brief</button>
+</div>
+</aside>
+</div>
+<div class="tools"><p id="disclosure"></p><div>
+
+<button type="button" id="print">Print</button>
+<button type="button" id="reset">Reset</button>
+</div></div>
+<textarea id="summary" aria-label="Brief to copy" readonly hidden></textarea>
+<div id="msg" role="status"></div>
+<noscript>Please enable JavaScript.</noscript>
+</main>
+<script>
+'use strict'
+const cfg={"name":"Cleaning budget lab","color":"#17374c","currency":"GBP","weeks":52,"hourly":2400,"capacity":180,"minimum":90,"extra":15,"cap":1200,"demo":true}
+const $=s=>document.querySelector(s)
+const show=(s,t)=>{$(s).textContent=t}
+const cash=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:cfg.currency}).format(p/100)
+const types=['Office','Shop','Shared areas']
+const fmt=v=>v.toLocaleString('en-GB',{maximumFractionDigits:2})
+const unit=u=>u==='ft'?'ft²':'m²'
+const ft=0.09290304
+let sqm=2000*ft
+let chosen='ft'
+document.documentElement.style.setProperty('--accent',cfg.color)
+show('#brand span',cfg.name)
+show('#tag',cfg.demo?'Interactive demo · Illustrative rates':'Commercial cleaning')
+show('#lead','Compare weekly schedules or copy a short brief for a site survey.')
+show('#disclosure','Planning estimate before tax, based on '+cfg.weeks+' working weeks a year. A site visit confirms scope and price. No contact details are collected.')
+for(let i=1;i<=5;i++){
+  const label=document.createElement('label')
+  const radio=document.createElement('input')
+  radio.type='radio';radio.name='visits';radio.value=i;radio.checked=i===2
+  label.append(radio,String(i));$('#freq').append(label)
+}
+function update(event){
+  const u=$('#unit').value
+  if(event?.target===$('#area'))sqm=$('#area').valueAsNumber*(chosen==='ft'?ft:1)
+  if(u!==chosen){
+    chosen=u
+    $('#area').value=Number.isFinite(sqm)&&sqm>0?String(Number((sqm/(u==='ft'?ft:1)).toFixed(4))):''
+  }
+  $('#summary').hidden=true
+  show('#msg','')
+  const a=$('#area').valueAsNumber
+  const i=+$('#slot').value, h=$('#slot').selectedOptions[0].text
+  const space=types[+$('input[name=space]:checked').value]
+  const n=+$('input[name=visits]:checked').value
+  const next=n===5?4:n+1
+  const valid=$('#area').validity.valid&&Number.isFinite(sqm)&&sqm>0&&sqm<=900000&&a>=0.01&&Number.isFinite(a)
+  const estimate=valid&&sqm<=cfg.cap&&i!==2&&!$('#survey').checked
+  const minutes=valid?Math.max(cfg.minimum,15*Math.ceil((sqm/cfg.capacity*4)-1e-10)):0
+  const visit=Math.round(minutes*cfg.hourly*(100+(i===1?cfg.extra:0))/6000)
+  const total=v=>Math.round(v*cfg.weeks*visit/12)
+  const desc=valid?space+' · '+fmt(a)+' '+unit(chosen):'Confirm area'
+  const freq=n+' visit'+(n>1?'s':'')+' per week'
+  show('#notice',valid?'':'Enter a positive floor area up to 900,000 m² or its equivalent.')
+  show('#title',estimate?'Average monthly budget':'Site survey')
+  show('#price',estimate?cash(total(n)):valid?'Brief ready':'Add an area')
+  show('#period',estimate?freq+' · before tax':freq)
+  show('#recap',desc)
+  show('#eachLabel',estimate?'Each visit':'Time')
+  show('#each',estimate?cash(visit):h)
+  show('#diffLabel',estimate?next+' visits per week':'Visits per year')
+  show('#diff',estimate?cash(total(next))+' / month':fmt(n*cfg.weeks))
+  show('#method',estimate?minutes+' min per visit at '+cash(cfg.hourly)+'/hr. '+(i===1?cfg.extra+'% outside-hours uplift. ':'')+cfg.capacity+' m²/hr, rounded up to 15 min. Minimum '+cfg.minimum+' min.':!valid?'Please check the floor area.':sqm>cfg.cap?'This floor area requires an on-site review.':i===2?'Agree a time before pricing this job.':'Rates left out of the survey request.')
+  const lines=['Please quote for recurring cleaning.',desc,freq,h,cfg.weeks+' working weeks per year']
+  if(estimate)lines.push('Indicative cost per visit '+cash(visit)+', monthly average '+cash(total(n))+' before tax.'+(cfg.demo?' Illustrative demo rates.':''))
+  lines.push('Site postcode or town …','Access restrictions …','Preferred survey date …')
+  $('#summary').value=valid?lines.join('\n'):''
+  for(const s of ['#copy','#print'])$(s).disabled=!valid
+}
+$('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('#summary').value);show('#msg','Survey brief copied.')}
+  catch{$('#summary').hidden=false;$('#summary').select();show('#msg','Copy the selected text below.')}
+}
+$('#print').onclick=()=>window.print()
+$('#reset').onclick=()=>{sqm=2000*ft;chosen='ft';$('#area').value='2000';$('#unit').value='ft';$('#slot').value='0';$('#survey').checked=false;$('input[name=space]').checked=true;$('input[value="2"][name=visits]').checked=true;update()}
+$('.inputs').addEventListener('input',update)
+update()
+
+</script>
+</html>
