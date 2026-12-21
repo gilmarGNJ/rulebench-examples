@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <title>JavaScript workshop · The weekend ticket</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #192f34;
+      background: #f8f6f0;
+      font:
+        16px/1.53 system-ui,
+        sans-serif;
+      --orange: #ffd65a;
+      --teal: #086253;
+    }
+    main,
+    header {
+      width: min(1060px, 91vw);
+      margin: auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 27px 0;
+      border-bottom: 1px solid #c5cdc7;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 720;
+      letter-spacing: -0.4px;
+    }
+    .logo b {
+      background: var(--orange);
+      padding: 4px 8px;
+      line-height: 1.55;
+      border-radius: 4px;
+      font:
+        700 17px/1.55 Consolas,
+        monospace;
+    }
+    .tag,
+    .eyebrow {
+      font: 700 12px/1.5 system-ui;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .tag {
+      color: #596769;
+    }
+    h1 {
+      font:
+        normal clamp(39px, 5.9vw, 66px) / 1.07 Georgia,
+        serif;
+      letter-spacing: -0.047em;
+      margin: 12px 0 15px;
+    }
+    .hero {
+      margin: 42px 0 30px;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 730px;
+      font-size: 18px;
+    }
+    .eyebrow {
+      color: var(--teal);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 5%;
+      align-items: start;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      margin: 12px 0 5px;
+    }
+    p {
+      margin: 5px 0 14px;
+    }
+    code {
+      font:
+        600 0.94em Consolas,
+        monospace;
+      background: #dfece4;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 13px 0 7px;
+      min-width: 0;
+    }
+    legend {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    label {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      border: 1px solid #aebbb7;
+      border-radius: 6px;
+      margin-right: 6px;
+      margin-bottom: 3px;
+      gap: 7px;
+      background: white;
+    }
+    input {
+      accent-color: var(--teal);
+      margin: 0;
+    }
+    label:has(input:checked) {
+      outline: 2px solid var(--teal);
+      background: #effaf4;
+    }
+    #answer {
+      min-height: 44px;
+      font-size: 14px;
+      color: var(--teal);
+      font-weight: 550;
+      margin: 4px 0 16px;
+    }
+    aside {
+      background: #122c31;
+      color: #f8f8eb;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      gap: 8px;
+      border-bottom: 1px solid #395055;
+      font:
+        14px Consolas,
+        monospace;
+      color: #b9d1c9;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      height: 171px;
+      background: transparent;
+      color: #fff4c4;
+      padding: 19px 21px;
+      resize: vertical;
+      border: 0;
+      border-bottom: 1px solid #395055;
+      font:
+        16px/1.75 Consolas,
+        monospace;
+      tab-size: 2;
+      white-space: pre;
+    }
+    button {
+      color: #122c31;
+      font: 700 15px/1.2 system-ui;
+      background: var(--orange);
+      border: 0;
+      border-radius: 6px;
+      padding: 13px 18px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    :focus-visible {
+      outline: 3px solid #d27b20;
+      outline-offset: 3px;
+    }
+    textarea:focus-visible {
+      outline-offset: -3px;
+    }
+    .ghost {
+      color: inherit;
+      background: transparent;
+      padding: 6px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .tools {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+    #out {
+      margin: 0;
+      background: #0b2227;
+      min-height: 86px;
+      padding: 15px 20px 19px;
+      font:
+        15px/1.55 Consolas,
+        monospace;
+      color: #c5eadc;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    details {
+      margin-top: 11px;
+      font-size: 15px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--teal);
+      font-weight: 650;
+    }
+    footer {
+      margin: 32px 0 25px;
+      border-top: 1px solid #c5cdc7;
+      padding: 15px 0;
+      font-size: 13px;
+      color: #52666b;
+    }
+    @media (max-width: 770px) {
+      .grid {
+        grid-template-columns: auto;
+        gap: 22px;
+      }
+      .hero {
+        margin: 29px 0 20px;
+      }
+      header {
+        padding: 18px 0;
+      }
+      .tag {
+        font-size: 10px;
+      }
+      .logo {
+        font-size: 14px;
+      }
+      .logo b {
+        font-size: 15px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      textarea {
+        font-size: 15px;
+        max-width: 91vw;
+      }
+      #answer {
+        min-height: 0;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      aside {
+        width: 91vw;
+      }
+    }
+  </style>
+  <header>
+    <span class="logo"><b>JS</b> JavaScript workshop</span
+    ><span class="tag">Sample lesson · 5 min</span>
+  </header>
+  <main>
+    <div class="hero">
+      <span class="eyebrow">Variables &amp; arithmetic</span>
+      <h1>The weekend ticket</h1>
+      <p>
+        You're building a checkout for a weekend film festival. Use JavaScript
+        to calculate the ticket total, then add a single booking fee.
+      </p>
+    </div>
+    <div class="grid">
+      <section>
+        <h2>1. Predict the total</h2>
+        <p>
+          <code>const</code> gives a value a name. The <code>*</code> operator
+          multiplies two values. <code>console.log</code> shows the result below
+          the editor.
+        </p>
+        <fieldset id="guess">
+          <legend>What will the starting code print?</legend>
+          <label><input name="g" type="radio" value="10" />10</label>
+          <label><input name="g" type="radio" value="24" />24</label>
+          <label><input name="g" type="radio" value="64" />64</label>
+        </fieldset>
+        <div id="answer" role="status">
+          Pick a number, then run the starting code.
+        </div>
+        <h2>2. Add the booking fee</h2>
+        <p>
+          Charge $3 once per booking. Keep the two input names. Change the line
+          that sets <code>total</code>. Click <strong>Check my code</strong> to
+          test three orders.
+        </p>
+        <details>
+          <summary>Give me a hint</summary>
+          <p>
+            First multiply the price by the ticket count. Then add the fee. Four
+            tickets at $5 cost $23 with the fee.
+          </p>
+        </details>
+        <details>
+          <summary>Show a worked answer</summary>
+          <p><code>const total = price * tickets + 3;</code></p>
+          <p>
+            Multiplication happens before addition. Adding $3 to the price
+            before multiplying would charge the fee on every ticket.
+          </p>
+        </details>
+      </section>
+      <aside aria-label="Interactive example">
+        <div class="bar">
+          <span>checkout.js</span
+          ><button class="ghost" id="reset">Reset</button>
+        </div>
+        <textarea
+          id="code"
+          aria-label="Editable JavaScript"
+          spellcheck="false"
+          autocorrect="off"
+          autocapitalize="off"
+        >
+const price = 8;
+const tickets = 3;
+const total = price * tickets;
+
+console.log(total);</textarea
+        >
+        <div class="tools">
+          <button id="run">Run code</button
+          ><button id="check" class="ghost">Check my code</button>
+        </div>
+        <pre id="out" role="status" aria-live="polite">
+Ready to run. Your output will appear here.</pre
+        >
+      </aside>
+    </div>
+    <footer>
+      Works offline in a modern browser. Your changes stay in this tab. Try only
+      code you wrote or understand.
+    </footer>
+  </main>
+  <script>
+    const el = (id) => document.getElementById(id),
+      edit = el('code'),
+      start = edit.value,
+      output = el('out')
+    let active = null,
+      timeoutId
+    function stop() {
+      if (active) active.terminate()
+      active = null
+      clearTimeout(timeoutId)
+    }
+    function print(text) {
+      output.textContent = text
+    }
+    el('guess').onchange = (e) => {
+      el('answer').textContent = {
+        10: 'That adds the inputs. What would three groups of 8 make?',
+        24: 'Correct. Three tickets at $8 cost $24 before fees.',
+        64: 'That multiplies 8 by itself. The ticket count is 3.',
+      }[e.target.value]
+    }
+    el('reset').onclick = () => {
+      stop()
+      edit.value = start
+      document.querySelectorAll('input').forEach((x) => (x.checked = false))
+      el('answer').textContent = 'Pick a number, then run the starting code.'
+      print('Starting code restored.')
+    }
+    function run(check) {
+      stop()
+      let source = edit.value
+      if (source.length > 6000) {
+        print('Keep this exercise under 6,000 characters.')
+        return
+      }
+      if (
+        check &&
+        !['price', 'tickets'].every((key) =>
+          new RegExp(
+            '(?:const|let|var)\\s+' + key + '\\s*=\\s*\\d+(?=\\s*(?:;|\\n|$))',
+          ).test(source),
+        )
+      ) {
+        print(
+          'Keep price and tickets as whole-number inputs. Reset restores the example.',
+        )
+        return
+      }
+      function workerCode() {
+        self.onmessage = ({ data: { source, check } }) => {
+          try {
+            const lines = [],
+              cases = check
+                ? [
+                    [8, 3],
+                    [5, 4],
+                    [12, 1],
+                  ]
+                : [null]
+            let correct = 0
+            for (const pair of cases) {
+              let sample = source
+              if (pair)
+                for (const [i, name] of ['price', 'tickets'].entries())
+                  sample = sample.replace(
+                    new RegExp(
+                      '((?:const|let|var)\\s+' + name + '\\s*=\\s*)\\d+',
+                    ),
+                    (_, head) => head + pair[i],
+                  )
+              let vals = []
+              const logger = {
+                log: (...xs) => {
+                  if (vals.length < 8)
+                    vals.push(xs.map((x) => String(x).slice(0, 100)).join(' '))
+                },
+              }
+              new Function('console', '"use strict";\n' + sample)(logger)
+              if (!pair) {
+                lines.push(
+                  vals.join('\n') || 'No output yet. Try console.log(total).',
+                )
+                break
+              }
+              const [p, t] = pair,
+                expected = p * t + 3,
+                got = vals[vals.length - 1] ?? 'no output',
+                ok = got === String(expected)
+              if (ok) correct++
+              lines.push(
+                (ok ? 'Pass' : 'Try again') +
+                  '  ' +
+                  t +
+                  ' × $' +
+                  p +
+                  ' + $3 = $' +
+                  expected +
+                  (ok ? '' : '   You printed ' + got),
+              )
+            }
+            if (check)
+              lines.push(
+                correct === cases.length
+                  ? '3/3 passed. The fee is charged once per booking.'
+                  : 'Aim for a single fee on every order.',
+              )
+            postMessage(lines.join('\n'))
+          } catch (e) {
+            postMessage(
+              String(e.name) +
+                ': ' +
+                String(e.message).slice(0, 180) +
+                '\nCheck the spelling, quotes and parentheses.',
+            )
+          }
+        }
+      }
+      try {
+        const path = URL.createObjectURL(
+          new Blob(['(' + workerCode.toString() + ')()'], {
+            type: 'text/javascript',
+          }),
+        )
+        active = new Worker(path)
+        URL.revokeObjectURL(path)
+        active.onmessage = (ev) => {
+          print(String(ev.data).slice(0, 1500))
+          stop()
+        }
+        active.onerror = () => {
+          print(
+            'The browser blocked the example. Open this file in a current desktop browser.',
+          )
+          stop()
+        }
+        timeoutId = setTimeout(() => {
+          stop()
+          print('Stopped after two seconds. Check for an endless loop.')
+        }, 2000)
+        active.postMessage({ source, check })
+      } catch {
+        stop()
+        print('This browser cannot run the editor. Open in a modern browser.')
+      }
+    }
+    el('run').onclick = () => run(false)
+    el('check').onclick = () => run(true)
+    edit.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault()
+        run(false)
+      }
+    })
+  </script>
+</html>
