@@ -4,6 +4,10 @@ Small, independent engineering samples built with AI assistance. They use synthe
 
 If a demo helped you ship a fix or teach a class, you can [pay what you like for the examples via PayPal](https://paypal.me/gilmarnog). The examples remain free to try. This is optional support for RuleBench Studio’s work and does not order custom work or unlock the agency editor.
 
+## Side A
+
+[Create a portable playlist](https://gilmargnj.github.io/rulebench-examples/playlist/) in English, French or Portuguese. Choose the audio files in one folder, adjust their order and save the UTF-8 playlist next to them. The playlist uses relative paths, so the folder can move to another drive. Only file names are used. You can also save [the standalone HTML](playlist/index.html) and run it offline.
+
 ## Commercial cleaning budget
 
 [Compare weekly schedules or prepare a survey brief](https://gilmargnj.github.io/rulebench-examples/cleaning/). Switch a floor area between square feet and square metres without changing the amount. The example uses an illustrative productivity rate, rounds labour up to the next 15 minutes and applies a minimum visit length. Choose a survey to keep prices out of the copied brief.
