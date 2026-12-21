@@ -6,6 +6,10 @@ Small, independent engineering samples built with AI assistance. They use synthe
 
 [Comparer deux fréquences](https://gilmargnj.github.io/rulebench-examples/entretien/) sur des données fictives. Pour 180 m² de bureaux, deux passages par semaine à 39,60 € sur 52 semaines donnent une moyenne de 343,20 € par mois. Changez la surface pour voir l’effet du minimum par visite ou passez à des horaires indéterminés pour suspendre le calcul. La démonstration ne demande ni adresse ni coordonnées.
 
+**Pour les agences web** · RuleBench Studio propose une version configurée à vos couleurs pour un site à 49 € ou un [éditeur hors ligne](entretien/atelier.png) à 139 € pour équiper jusqu’à cinq sites clients. L’éditeur génère un fichier HTML autonome par site. Son option « Demande sans tarif » retire les prix du fichier public. Service en français, sur devis, sans abonnement.
+
+[Demander un devis technique](https://github.com/gilmarGNJ/rulebench-examples/issues/new?title=Estimation%20d%E2%80%99entretien%20%C2%B7%20demande%20de%20devis&body=Je%20souhaite%20un%20devis%20pour%20la%20version%20suivante%20(ne%20conserver%20qu%E2%80%99une%20option).%0A-%20Un%20site%20en%20fran%C3%A7ais%0A-%20L%E2%80%99%C3%A9diteur%20pour%20cinq%20sites%0A-%20Une%20autre%20langue%20ou%20un%20autre%20format%0A%0AQuestion%20technique%20%C3%A9ventuelle%0A%0ACe%20message%20sera%20public.%20Aucune%20coordonn%C3%A9e%20ni%20donn%C3%A9e%20client.) · La demande est publique. Indiquez uniquement la formule et les contraintes techniques, sans coordonnées, documents, tarifs réels ou données de paiement. Attendez la confirmation du périmètre avant tout règlement.
+
 ## Quote reminders
 
 [Run seven decisions](https://gilmargnj.github.io/rulebench-examples/quotes/) or open `quotes/index.html` locally. One open quote is due. A replay, a reply, a booking, an acceptance, an opt-out and a stale status each need a different response. The page never sends a message. Run `node quotes/test.cjs` to check the [decision rule](quotes/check.js), including 100 serial retries.
