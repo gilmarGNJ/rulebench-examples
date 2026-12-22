@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell &amp; Bolt • Puppet animation for a timing game</title>
+<meta name="description" content="A clockwork hare takes four swings at a moving bag. Step through the poses of an original cutout animation, or watch the game clip at half speed.">
+<meta name="theme-color" content="#12272a">
+<meta property="og:image" content="https://gilmargnj.github.io/rulebench-examples/bell/poster.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffeed0;background:#112629;font-family:system-ui,sans-serif}
+main{width:min(94vw,1040px,calc((100svh - 214px)*1.78));min-width:min(94vw,590px);margin:auto;padding:clamp(16px,4vh,42px) 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:700 clamp(34px,4.2vw,55px)/1.07 Georgia,serif;margin:5px 0 0;letter-spacing:-.03em}
+.mark,a,.meta{font:700 clamp(12px,1.3vw,15px)/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;color:#9dd6bf}
+a{color:#ffd58b;text-underline-offset:.25em}.meta{color:#e4cda7}
+video{display:block;width:100%;aspect-ratio:16/9;background:#071b1c;outline:1px solid #ffc76a57;border-radius:12px;margin:18px 0}
+button{color:#fff2d6;background:#1a3b3e;font:600 15px/1.1 system-ui,sans-serif;border:1px solid #466166;border-radius:8px;cursor:pointer;padding:12px 16px}
+button i{font:normal 13px Consolas,monospace;margin-right:8px;color:#b1d1c2}
+button:hover,button[aria-pressed=true]{color:#10262a;background:#ffe0a2;border-color:#ffe0a2}button:hover i{color:#214f49}
+button:focus-visible,video:focus-visible,a:focus-visible{outline:3px solid #ffbf64;outline-offset:3px}#slow{border-color:#b99655}
+#poses{display:flex;flex-wrap:wrap;gap:8px}
+p{font-size:clamp(15px,1.3vw,17px);line-height:1.55;max-width:67ch;color:#f2e7d0}
+footer{padding-top:16px;border-top:1px solid #446166;margin-top:18px}
+@media(max-width:720px){main{width:91vw;min-width:0}header{align-items:flex-start}button{padding:10px;font-size:14px}button i{display:none}.row{align-items:start;gap:8px;justify-content:flex-start}p{margin-top:20px}video{margin:16px 0}}
+</style>
+<main><header><div><div class="mark">RuleBench Studio &nbsp;/&nbsp; Gameplay</div><h1>Bell &amp; Bolt</h1></div><div class="meta">6.8 seconds &nbsp;·&nbsp; 60 fps</div></header>
+<video id="film" controls playsinline preload="metadata" poster="poster.webp" aria-label="Four swings at a swinging punch bag. The second misses. A bell sounds on each of the three hits." src="clip.mp4"></video>
+<div class="row"><div id="poses" aria-label="Pause on a pose"><button data-f="49"><i>01</i>Wind-up</button><button data-f="65"><i>02</i>Impact</button><button data-f="135"><i>03</i>Miss</button><button data-f="155"><i>04</i>Recovery</button></div><button id="slow" aria-pressed="false">Play at ½ speed</button></div>
+<p>A clockwork hare rings the bell three times in four swings. Watch the second punch. The bag swings out of reach, but the hare still has to get its feet back under it.</p>
+<footer><span class="mark">Original cutouts, animation &amp; sound</span><a href="../tique/">Next study &nbsp;·&nbsp; Tique →</a></footer>
+</main>
+<script>
+const film=document.getElementById('film'), slow=document.getElementById('slow')
+function start(){film.play().catch(()=>{film.controls=true})}
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{film.pause();film.currentTime=(Number(b.dataset.f)+.35)/60})
+slow.onclick=()=>{film.playbackRate=film.playbackRate===.5?1:.5;if(film.ended||film.currentTime>6.77)film.currentTime=0;start()}
+film.onratechange=()=>{const half=film.playbackRate===.5;slow.setAttribute('aria-pressed',String(half));slow.textContent=half?'Play at full speed':'Play at ½ speed'}
+</script></html>
