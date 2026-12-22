@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tique • A 2.9-second character loop</title>
+<meta name="description" content="Watch Tique wake up and scrub through the key poses of an original animated sticker.">
+<meta name="theme-color" content="#f6f3ff">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ff;color:#2e2243;font-family:system-ui,sans-serif}
+main{width:min(1110px,90%);min-height:100svh;margin:auto;padding:clamp(22px,6vh,60px) 0;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,5vh,54px)}
+header,footer,.play{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header,footer{font:650 clamp(11px,1vw,13px)/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em}
+header{border-bottom:1px solid #cbc4db;padding-bottom:15px}header b{font-size:19px;color:#c54934;margin-right:.55em;vertical-align:-1px}
+figure{margin:0;min-width:0}section{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(25px,6vw,92px)}
+video{width:100%;aspect-ratio:1;display:block;cursor:pointer;mix-blend-mode:darken}
+p{font-size:clamp(16px,1.58vw,22px);line-height:1.46;max-width:38ch;text-wrap:pretty;margin:1.2em 0}
+h1{font-size:clamp(75px,9vw,140px);line-height:1;letter-spacing:-.047em;margin:0 0 .25em;font-weight:810}
+h1 i{color:#d84530;font-style:normal}h2{font-size:clamp(20px,2.1vw,31px);letter-spacing:-.03em;line-height:1.16;margin:0}
+button,input{cursor:pointer;accent-color:#196458}button{border:none;background:none;color:inherit;font:inherit;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid #177b80;outline-offset:3px}
+#toggle{font-weight:680;min-width:6.25em;background:#2e2243;color:white;padding:.69em .9em;border-radius:4em}
+input{width:100%;min-width:0;margin:0;flex:1}output{min-width:49px;font:600 13px ui-monospace,monospace}
+nav{display:flex;gap:.45em;flex-wrap:wrap}
+nav button{font-size:14px;font-weight:600;background:white;border:1px solid #d6cfe4;border-radius:6px;padding:.56em .7em;line-height:1.3}
+nav button:hover,nav button[aria-pressed=true]{background:#ffe27c;border-color:#2e2243}
+small{display:block;color:#695c7f;margin-bottom:.75em;font-weight:500;font-size:13px}
+footer{padding-top:18px;border-top:1px solid #cbc4db;font-size:12px;line-height:1.7;flex-wrap:wrap}
+@media(max-width:720px){main{width:min(88%,510px);gap:24px;padding-top:18px}header{font-size:10px}section{grid-template-columns:1fr;gap:24px}figure{width:min(100%,435px);margin:auto}video{height:min(40svh,85vw);width:100%;object-fit:contain}h1{font-size:61px;margin-bottom:.15em}p{margin:.85em 0 1.15em}footer{gap:4px;font-size:11px}nav button{font-size:13px}#toggle{font-size:14px}}
+@media(min-width:721px){video{max-height:61svh;object-fit:contain}}
+@media(max-width:720px){video{max-height:37svh}}
+</style>
+<main>
+<header><span><b>✦</b>Character motion</span><span>Study 01 / Alarm clock</span></header>
+<section>
+<figure>
+<video id="film" loop muted playsinline preload="auto"  poster="pose.png" aria-label="Tique sleeps, squashes down, leaps into the air and winks before dozing off." src="tique.mp4" controls></video>
+<div class="play"><button id="toggle">Play</button><input id="seek" aria-label="Animation frame" type="range" min="0" max="173" step="1" value="0"><output id="number" for="seek">0.00s</output></div>
+</figure>
+<article><h1>Tique<i>.</i></h1>
+<h2>The alarm that sleeps in.</h2>
+<p>The bells start ringing before the eyes open. Tique springs up, lands with a wobble and sneaks in a wink before drifting back to sleep.</p>
+<small>Pause on a pose</small>
+<nav aria-label="Key poses"><button data-f="12">Doze</button><button data-f="44">Squash</button><button data-f="70">Jump</button><button data-f="125">Wink</button></nav>
+</article></section>
+<footer><span>Animated sticker · 512 × 512 · 60 fps</span><span>2.9 s loop · 4.2 KB TGS · Lottie</span></footer>
+</main>
+<script>
+const film=document.querySelector('#film'),toggle=document.querySelector('#toggle'),seek=document.querySelector('#seek'),number=document.querySelector('#number'),keys=[...document.querySelectorAll('nav button')];
+film.controls=false;film.muted=true;
+function readFrame(){
+ const index=Math.min(173,Math.floor(film.currentTime*60+.001));seek.value=index;number.textContent=(index/60).toFixed(2)+'s';
+ for(const key of keys)key.setAttribute('aria-pressed',String(film.paused&&index===+key.dataset.f));
+}
+function change(){if(film.paused)film.play().catch(()=>{film.controls=true});else film.pause()}
+function frame(n){film.pause();film.currentTime=(Number(n)+.1)/60;readFrame()}
+function animate(){readFrame();if(!film.paused)requestAnimationFrame(animate)}
+toggle.addEventListener('click',change);film.addEventListener('click',change);
+film.addEventListener('play',()=>{toggle.textContent='Pause';animate()});film.addEventListener('pause',()=>{toggle.textContent='Play';readFrame()});
+seek.addEventListener('input',()=>frame(seek.value));for(const key of keys)key.addEventListener('click',()=>frame(key.dataset.f));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)film.play().catch(()=>{readFrame()});
+</script></html>
