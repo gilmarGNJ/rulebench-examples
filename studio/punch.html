@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell &amp; Bolt · RuleBench Studio</title>
+<meta name="description" content="An original one-tap motion study by RuleBench Studio.">
+<style>
+*{box-sizing:border-box}
+:root{color:#10352f;background:#fcfbf7;font:16px/1.5 Arial,sans-serif}
+body{margin:0 auto;width:min(90vw,820px);padding-bottom:1.75rem}
+header,footer,.title,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid #c6d2c8}
+.brand{font-size:17px;font-weight:bold;display:flex;align-items:center;gap:11px;letter-spacing:-.4px;text-decoration:none}
+b{background:#10352f;color:#fffaf0;border-radius:10px;font:700 19px/40px Arial;display:block;width:40px;text-align:center;letter-spacing:-1px}
+i{font-style:normal;color:#ff924c}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:#9bb4a8}
+a:hover,a:focus-visible{color:#9e3e1b;text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #e6702e;outline-offset:3px}
+nav{display:flex;gap:12px;font-size:14px}
+nav [aria-current]{font-weight:bold;text-decoration:none;color:#a33b10}
+main{width:min(100%,max(510px,81svh));margin:0 auto}
+.title{margin:24px 0 15px}
+h1{font:400 clamp(36px,6.6vw,58px)/1.04 Georgia,serif;letter-spacing:-1.9px;margin:0}
+button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+#sound{border:1px solid #b5c6c1;padding:8px 13px;border-radius:50px;background:transparent;font-size:14px;min-height:40px}
+#sound[aria-pressed=true]{background:#e2eee7;border-color:#80aa96}
+#panel{background:#112e30;border-radius:12px;box-shadow:0 12px 25px -20px #10352f66;overflow:hidden}
+#stage{aspect-ratio:16/9;position:relative;background:#153b39 url("guard.webp") center / cover;touch-action:manipulation}
+#stage video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;pointer-events:none;opacity:0}
+#stage .playing{opacity:1}
+#track{height:13px;border-radius:6px;position:relative;background:#497170;margin:24px 5%}
+#zone{position:absolute;height:100%;width:21%;left:58%;border-radius:4px;background:repeating-linear-gradient(120deg,#ffdc80 0 10px,#fac15c 10px 15px)}
+#pin{position:absolute;left:0;transform:translateX(-50%);top:-9px;width:10px;height:31px;background:#fff9ed;border-radius:5px;box-shadow:0 1px 3px #0113,0 0 0 2px #142b30}
+#stage[data-ready]{cursor:pointer}
+.controls{margin:20px auto 28px}
+#message{font-size:17px;color:#234940;margin:0;max-width:435px}
+#action{flex-shrink:0;border:0;border-radius:8px;background:#10352f;color:#fffaf0;padding:14px 23px;font-weight:bold;min-width:135px}
+#action:hover{background:#205548}
+#action[aria-disabled=true]{opacity:.75;cursor:default}
+footer{padding-top:16px;font-size:14px;border-top:1px solid #c6d2c8;color:#425c55;flex-wrap:wrap}
+footer a{font-weight:bold}
+@media(max-width:600px){
+header{height:63px}.brand{font-size:15px;gap:7px}b{width:32px;font-size:16px;line-height:32px}nav{gap:10px;font-size:13px}
+.title{margin:21px 0 14px}h1{font-size:clamp(29px,8.35vw,47px)}#sound{font-size:13px;padding:7px 10px}
+.controls{display:block;margin:14px 0 23px}#message{min-height:3em;font-size:16px}
+#action{width:100%;margin-top:11px}footer{font-size:13px;gap:6px}
+#track{height:10px;margin:19px 6%}#pin{height:26px;top:-8px;width:8px}}
+@media(max-height:500px) and (orientation:landscape){
+header{display:none}.title{margin:12px 0}h1{font-size:28px}main{width:100%}
+#panel{width:55%;float:left;margin-bottom:16px}.controls{margin:0 0 14px 59%;padding-top:18px;display:block}
+#action{width:100%;margin-top:16px}footer{clear:both}#message{font-size:15px}}
+</style>
+</head>
+<body>
+<header><a class="brand" id="home" href="./en/"><b>RB<i>.</i></b>RuleBench Studio</a>
+<nav aria-label="Languages"><a lang="fr" href="?lang=fr">FR</a><a lang="en" href="?lang=en">EN</a><a lang="pt-BR" href="?lang=pt">PT</a></nav></header>
+<main>
+<div class="title"><h1>Bell &amp; Bolt</h1><button id="sound" aria-pressed="false">Sound off</button></div>
+<div id="panel">
+<div id="stage" data-ready>
+<video id="ring" preload="auto" muted playsinline src="ring.mp4"></video>
+<video id="short" preload="auto" muted playsinline src="short.mp4"></video>
+</div>
+<div id="track" aria-hidden="true"><div id="zone"></div><div id="pin"></div></div>
+</div>
+<div class="controls"><p aria-live="polite" id="message">Tap when the white marker reaches the gold zone.</p>
+<button id="action">Punch</button></div>
+</main>
+<footer><span id="limit">Independent study · One-tap preview</span><a id="back" href="./en/#motion">Full sequence ↗</a></footer>
+<script src="punch.js"></script>
+</body>
+</html>
