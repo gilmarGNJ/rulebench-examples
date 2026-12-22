@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f6">
+<meta name="referrer" content="no-referrer">
+<title>Guide roller · RuleBench Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#152a3a;font:16px/1.48 "Segoe UI",Arial,sans-serif}
+main{width:min(1210px,94%);margin:0 auto}header,.intro,.bottom,.brand,.ctl{display:flex;align-items:center}
+header,.intro,.bottom{justify-content:space-between;gap:15px}
+header{height:60px;border-bottom:1px solid #c9d1d1}
+.brand{font-weight:710;letter-spacing:-.03em;gap:9px}
+.mark{width:21px;height:21px;color:#ce5216}
+small,.ref,.caption{font:600 12px/1.4 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.085em}
+.ref,.caption{color:#516372}
+h1{font-size:clamp(34px,4vw,48px);font-weight:640;letter-spacing:-.05em;line-height:1.04;margin:0}
+.intro{padding:21px 0 0}.ctl{border:1px solid #c1ccce;padding:3px;gap:2px;border-radius:8px}
+button{color:#203549;background:none;border:0;border-radius:5px;font:600 14px/1.35 "Segoe UI",Arial,sans-serif;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#182f42;color:#fff}button[aria-pressed=false]:hover{background:#e2e8e8}
+button:focus-visible, .art:focus-visible{outline:3px solid #d3520c;outline-offset:3px}
+figure{margin:8px 0 0}
+.art{margin:0;overflow:auto;scrollbar-color:#87959d transparent;scrollbar-width:thin}
+.art img{display:block;width:100%;height:auto;margin:auto}
+#closed img{width:min(48.34%,580px)}
+[hidden]{display:none!important}.hint{display:none}
+.bottom{padding:16px 0 21px;align-items:baseline;border-top:1px solid #c9d1d1}
+.bottom p{max-width:67ch;font-size:15px;margin:0}.caption{flex:none}
+.foot{display:flex;gap:14px;align-items:center;padding:15px 0;border-top:1px solid #d6dcdd;color:#4a6070;font-size:13px}
+.foot small{color:#b7450c}
+@media(min-width:950px) and (max-height:850px){.art img{max-width:min(100%,calc((100svh - 231px)*2.07))}#closed img{max-width:calc(100svh - 231px)}}
+@media(max-width:700px){main{width:92%}header{height:52px}.ref{font-size:10px;letter-spacing:0}.brand{font-size:15px}.intro,.bottom{align-items:flex-start;flex-direction:column;gap:10px}.intro{padding-top:17px}.ctl{width:100%}button{flex:1}.bottom p{font-size:15px}.foot{align-items:baseline;gap:9px}.art img{width:745px}#closed img{width:min(100%,355px)}.hint{display:block;font-size:12px;color:#516372;margin:5px 0 10px}.caption{font-size:11px}}
+@media(max-width:700px){.art img{width:100%}.art.detail img{width:745px}.hint{background:#e5ebe8;padding:8px 12px;color:#152a3a;margin:5px auto 15px}}
+</style>
+<main>
+<header>
+ <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 0 23 6v12l-11 6-11-6V6Zm0 6a6 6 0 1 0 .1 0Z"/></svg>RuleBench Studio</div>
+ <div class="ref">Mechanical study / 01</div>
+</header>
+<div class="intro">
+ <h1>Guide roller</h1>
+ <div class="ctl" role="group" aria-label="Select assembly view">
+ <button aria-pressed="true" aria-controls="open">Exploded</button>
+ <button aria-pressed="false" aria-controls="closed">Assembled</button>
+ </div>
+</div>
+<figure>
+ <div id="open"><div class="art" role="region" aria-label="Exploded diagram, scroll for detail" tabindex="0">
+ <img src="exploded.webp" width="1560" height="754" alt="Along a single axis, from left to right, 01 spindle flange, 02 rear bearing, 03 spacer, 04 guide wheel, 05 front bearing, 06 washer and 07 socket screw.">
+ </div><button class="hint" type="button" aria-expanded="false">＋ Zoom in to read the labels</button></div>
+ <div id="closed" hidden><div class="art"><img src="assembled.webp" width="770" height="770" alt="Orange grooved roller seated on its spindle, with a dark bearing seal and the screw head visible at the front."></div></div>
+ <figcaption class="bottom" aria-live="polite">
+ <span class="caption">01 — 07 &nbsp; / &nbsp; Exploded view</span>
+ <p>The slim brass spacer sits inside the wheel, between the two bearing inner rings. The dashed line traces the spindle axis through all seven parts.</p>
+ </figcaption>
+</figure>
+<div class="foot"><small>Study</small> Original 3D assembly for illustration. Simplified threads. No production dimensions.</div>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('.ctl button')],art=document.querySelector('#open .art');
+const caption=document.querySelector('.caption'),info=document.querySelector('.bottom p');
+const first=[caption.textContent,info.textContent];
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+ buttons.forEach((btn,j)=>{btn.setAttribute('aria-pressed',String(i===j));document.getElementById(btn.getAttribute('aria-controls')).hidden=i!==j});
+ caption.textContent=i?'07 parts   /   Assembled view':first[0];
+ info.textContent=i?'The washer rests on the inner ring of the front bearing. The back flange remains visible behind the rim, while the central spacer is now hidden.':first[1];
+}));
+const zoom=document.querySelector('.hint');
+zoom.onclick=()=>{
+ const large=art.classList.toggle('detail');
+ art.scrollLeft=0;
+ zoom.setAttribute('aria-expanded',String(large));
+ zoom.textContent=large?'− Zoom out · swipe to see more':'＋ Zoom in to read the labels';
+};
+</script>
+</html>
