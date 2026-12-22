@@ -11,6 +11,7 @@ header{height:clamp(74px,10.5vh,106px);border-bottom:1px solid var(--fine)}
 .brand{font-size:clamp(18px,1.9vw,25px);letter-spacing:-.049em;font-weight:650;gap:12px}
 .mark{width:44px;height:44px;display:grid;place-items:center;position:relative;background:var(--ink);border-radius:11px;color:#fffaf0;font:800 21px Arial;letter-spacing:-1.6px}
 .mark:after{content:'';position:absolute;right:4px;bottom:4px;background:var(--orange);width:6px;height:6px;border-radius:50%}
+@media(forced-colors:active){.tile[aria-current],.langs a[aria-current]{outline:2px solid Highlight;outline-offset:-3px}}
 .langs{gap:4px;font-size:13px;font-weight:600}
 .langs a{padding:7px 10px;border-radius:7px}
 .langs a[aria-current],.langs a:hover{background:#e5ebe5}
