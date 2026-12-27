@@ -135,6 +135,22 @@
    panel.scrollTop=0
  })
  const copy=$('#copy'),out=$('#result'),email=$('.contact a')
+ $$('.copy-mail').forEach(btn=>{
+   const note=btn.querySelector('span')
+   let reset
+   btn.onclick=async()=>{
+     clearTimeout(reset)
+     try {
+       await navigator.clipboard.writeText(email.textContent.trim())
+       note.textContent=btn.dataset.done
+       reset=setTimeout(()=>note.textContent=btn.dataset.ready,2800)
+     } catch {
+       note.textContent=email.textContent.trim()
+       const range=document.createRange(),selection=window.getSelection()
+       range.selectNodeContents(note);selection.removeAllRanges();selection.addRange(range)
+     }
+   }
+ })
  copy.onclick=async()=>{
    try{
      if(!navigator.clipboard)throw Error('clipboard')

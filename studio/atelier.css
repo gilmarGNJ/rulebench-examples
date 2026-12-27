@@ -310,6 +310,31 @@ dialog:has(.reel:not([hidden])){width:min(1120px,94vw,142svh)}
  .bottom{gap:14px 8px}.bottom>span{font-size:12px}
  .bottom .langs{gap:7px}
 }
+.copy-mail{display:inline-flex;align-items:center;gap:7px;min-height:34px;color:var(--dim);font-size:14px;font-weight:560}
+.copy-mail svg{width:17px;height:17px;flex-shrink:0}
+.copy-mail span{user-select:text;overflow-wrap:anywhere}
+.copy-mail:hover{color:var(--ink);text-decoration:underline}
+.story .case-actions{column-gap:18px;row-gap:7px}
+@media(max-width:740px){
+ .filters{gap:2px;justify-content:space-between;margin:0;width:100%}
+ .filters button{min-height:39px;font-size:clamp(12.5px,3.35vw,15px);padding:7px .53em;letter-spacing:-.02em}
+ .cap .time{display:none}
+ .cap .caption span:after{content:" · 00:10";white-space:nowrap}
+ .cap .story h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .cap .story h3{margin-top:11px;font-size:22px;letter-spacing:-.03em}
+ .cap .story .case-actions{margin-top:12px}
+ .cap .story .ask{min-height:34px}
+ .cap .visit{display:none}
+ .cap.case:not([hidden]):before{content:attr(data-project);display:flex;align-items:center;height:54px;padding:0 62px 0 20px;font-size:15px;letter-spacing:-.02em;font-weight:640}
+ .cap .screen video{aspect-ratio:1.28;object-position:50% 0;background:#073740;max-height:none}
+ .cap .screen{min-height:0}
+}
+@media(min-width:741px) and (max-width:1079px){.filters button{padding-inline:.72em}}
+@media(max-width:354px){
+ .filters{display:grid;grid-template-columns:repeat(6,1fr);gap:2px 6px}
+ .filters button{grid-column:span 2;font-size:14px;padding:6px 2px}
+ .filters button:nth-child(4),.filters button:nth-child(5){grid-column:span 3}
+}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{transition:none!important;scroll-behavior:auto!important;animation:none!important}
 }
