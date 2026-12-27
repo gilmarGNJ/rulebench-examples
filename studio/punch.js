@@ -12,8 +12,8 @@ const strings={
 const words=strings[k],btn=get('action'),msg=get('message'),pin=get('pin'),stage=get('stage'),sound=get('sound')
 document.documentElement.lang=k==='pt'?'pt-BR':k
 document.querySelector('nav [lang^="'+k+'"]').setAttribute('aria-current','page')
-get('home').href=words[11]
-get('back').href=words[11]+'#'+words[12]
+get('home').href=words[11]+'index.html'
+get('back').href=words[11]+'index.html#'+words[12]
 get('back').textContent=words[8];get('limit').textContent=words[7]
 const slow=matchMedia('(prefers-reduced-motion: reduce)').matches
 let status,marker,audio=false,film,raf,t0,timeout

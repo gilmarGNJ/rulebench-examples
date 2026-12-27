@@ -4,107 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#fcfbf7">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>RuleBench Studio — Sélection de travaux</title>
-<meta name="description" content="Illustration technique, démo produit, animation, interface web et adaptation de jeux. Six études originales de Gilmar Nogueira Junior.">
-<meta property="og:title" content="RuleBench Studio — Sélection de travaux">
-<meta property="og:description" content="Illustration technique, démo produit, animation, interface web et adaptation de jeux. Six études originales de Gilmar Nogueira Junior.">
-<meta property="og:image" content="https://gilmargnj.github.io/rulebench-examples/roller/exploded.webp">
+<meta name="theme-color" content="#00353b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>RuleBench Studio — Design et animation</title>
+<meta name="description" content="Je crée des films courts, des illustrations 3D et des interfaces pour montrer comment vos produits fonctionnent. Gilmar Nogueira Junior · France.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="RuleBench Studio — Design et animation">
+<meta property="og:description" content="Je crée des films courts, des illustrations 3D et des interfaces pour montrer comment vos produits fonctionnent.">
+<meta property="og:image" content="https://gilmargnj.github.io/rulebench-examples/studio/media/share.webp">
+<meta property="og:image:alt" content="Un biplan postal rouge survole les sommets de Vol 07.">
+<meta property="og:url" content="https://gilmargnj.github.io/rulebench-examples/studio/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gilmargnj.github.io/rulebench-examples/studio/">
 <link rel="alternate" hreflang="fr" href="https://gilmargnj.github.io/rulebench-examples/studio/">
 <link rel="alternate" hreflang="en" href="https://gilmargnj.github.io/rulebench-examples/studio/en/">
 <link rel="alternate" hreflang="pt" href="https://gilmargnj.github.io/rulebench-examples/studio/pt/">
-<link rel="stylesheet" href="portfolio-v2.css">
-<script defer src="gallery.js"></script>
+<link rel="alternate" hreflang="x-default" href="https://gilmargnj.github.io/rulebench-examples/studio/">
+<link rel="icon" href="media/rb.svg">
+<link rel="preload" href="media/dm.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="media/is.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="atelier.css">
+<script defer src="atelier.js"></script>
 </head>
-<body>
-<header>
- <a class="brand" href="#technique"><span class="mark" aria-hidden="true">RB</span>RuleBench Studio</a>
- <nav class="langs" aria-label="Langues"><a rel="alternate" href="index.html" hreflang="fr" data-keys="technique produit animation interface langues jeu" aria-current="true">FR</a><a rel="alternate" href="en/index.html" hreflang="en" data-keys="technical product motion web localisation tabletop">EN</a><a rel="alternate" href="pt/index.html" hreflang="pt" data-keys="tecnica produto animacao site idiomas jogo">PT</a></nav>
-</header>
+<body id="home">
+<a class="skip" href="#work">Projets</a>
+<header><div class="wrap bar">
+ <a class="brand" href="#home" aria-label="RuleBench Studio · Accueil"><svg xmlns="http://www.w3.org/2000/svg" width="56" height="48" viewBox="0 0 56 48" aria-hidden="true" fill="#ff804d"><path d="M1 7h30c12 0 17 11 10 20H28l7 14H23L12 20h17c3 0 3-4 0-4H6z"/><path d="M45 8c14 3 12 23 0 28H33l-4-7h11c10-4 7-15 5-21Z"/></svg><b>RuleBench<span> Studio</span></b></a><nav id="links" aria-label="Menu"><a href="#work">Projets</a><a href="#services">Services</a><a href="#studio">Studio</a><a class="mobilelink" href="#contact">Parler du projet</a></nav><div class="tools"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="talk" href="#contact">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+ <button aria-controls="links" aria-expanded="false" aria-label="Menu" id="burger"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+</div></header>
 <main>
- <div class="detail"><section class="study diagram" id="technique" aria-labelledby="heading-0">
-   <div class="copy">
-    <div class="over"><span class="dot"></span>Vue éclatée</div>
-    <h1 id="heading-0">Chaque pièce à sa place.</h1>
-    <p>Quel roulement va de quel côté ? Sur ce galet, sept repères relient les pièces de la vue éclatée au montage final.</p>
-    <div class="buttons"><button class="primary flip" data-front="Voir le montage" data-back="Voir la vue éclatée"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg><span>Voir le montage</span></button></div>
-   </div>
-   <figure>
-    <div class="stage"><img class="art" src="roller-fr.webp" alt="Galet démonté, avec les sept pièces alignées et numérotées."><img class="art assembled" src="../roller/assembled.webp" alt="Galet orange assemblé autour de son roulement." hidden><button class="enlarge large" aria-label="Agrandir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v-5h5M19 10V5h-5M5 14v5h5M19 14v5h-5"/></svg></button></div>
-    <figcaption><span><b>01</b> Galet de guidage</span><span>7 pièces</span></figcaption>
-   </figure>
-  </section>
-<section class="study phone" id="produit" aria-labelledby="heading-1">
-   <div class="copy">
-    <div class="over"><span class="dot"></span>Vidéo verticale</div>
-    <h1 id="heading-1">Une place se libère. Et après ?</h1>
-    <p>Sur l’écran d’un studio de Pilates, on suit le passage de la liste d’attente à une réservation confirmée. Tout se comprend sans le son.</p>
-    <div class="buttons"><button class="primary run" data-play="Lire la vidéo" data-pause="Pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg><span>Lire la vidéo</span></button></div>
-   </div>
-   <figure>
-    <div class="stage"><video playsinline controls controlslist="nodownload" preload="metadata" poster="place.webp" src="place.mp4" aria-label="Camille n’a plus de crédit sur sa carte. Nour reçoit la dernière place et le cours affiche complet.">Camille n’a plus de crédit sur sa carte. Nour reçoit la dernière place et le cours affiche complet.</video></div>
-    <figcaption><span><b>02</b> Liste d’attente</span><span>13 s · 9∶16</span></figcaption>
-   </figure>
-  </section>
-<section class="study game" id="animation" aria-labelledby="heading-2">
-   <div class="copy">
-    <div class="over"><span class="dot"></span>Jeu de rythme</div>
-    <h1 id="heading-2">Le coup qui rate.</h1>
-    <p>Une fraction de seconde de trop et le sac passe hors de portée. Les oreilles, les gants et le son de la cloche rendent le timing lisible, même à cette vitesse.</p>
-    <div class="buttons"><button class="primary run" data-play="Lire la vidéo" data-pause="Pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg><span>Lire la vidéo</span></button></div>
-   </div>
-   <figure>
-    <div class="stage"><video playsinline controls controlslist="nodownload" preload="metadata" poster="../bell/poster.webp" src="../bell/clip.mp4" aria-label="Un lièvre boxeur frappe un sac en mouvement. Il rate le deuxième coup, puis retrouve le rythme.">Un lièvre boxeur frappe un sac en mouvement. Il rate le deuxième coup, puis retrouve le rythme.</video></div>
-    <figcaption><span><b>03</b> Bell &amp; Bolt</span><span>6,8 s · 60 i/s</span></figcaption>
-   </figure>
-  </section>
-<section class="study site" id="interface" aria-labelledby="heading-3">
-   <div class="copy">
-    <div class="over"><span class="dot"></span>Simulateur</div>
-    <h1 id="heading-3">Un devis qui se précise.</h1>
-    <p>Surface, fréquence, options. Dans cet exemple de site de nettoyage, le budget mensuel évolue au fil des choix, avant toute demande de contact.</p>
-    <div class="buttons"><button class="primary large"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v-5h5M19 10V5h-5M5 14v5h5M19 14v5h-5"/></svg><span>Agrandir</span></button></div>
-   </div>
-   <figure>
-    <div class="stage"><img class="art" src="../entretien/atelier.png" alt="Formulaire d’estimation de nettoyage avec résumé des prestations et budget mensuel." loading="lazy"><button class="enlarge large" aria-label="Agrandir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v-5h5M19 10V5h-5M5 14v5h5M19 14v5h-5"/></svg></button></div>
-    <figcaption><span><b>04</b> Entretien de locaux</span><span>Aperçu web</span></figcaption>
-   </figure>
-  </section>
-<section class="study labels" id="langues" aria-labelledby="heading-4">
-   <div class="copy">
-    <div class="over"><span class="dot"></span>Localisation de jeu</div>
-    <h1 id="heading-4">Trois langues. Un seul bouton.</h1>
-    <p>Une récompense à récupérer, quelques pixels pour le dire. La comparaison montre comment garder l’action lisible en français, en anglais et en portugais du Brésil.</p>
-    <div class="buttons"><button class="primary large"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v-5h5M19 10V5h-5M5 14v5h5M19 14v5h-5"/></svg><span>Agrandir</span></button></div>
-   </div>
-   <figure>
-    <div class="stage"><img class="art" src="languages.png" alt="Le bouton de récompense affiche Récupérer, Collect et Resgatar sans couper les mots." loading="lazy"><button class="enlarge large" aria-label="Agrandir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v-5h5M19 10V5h-5M5 14v5h5M19 14v5h-5"/></svg></button></div>
-    <figcaption><span><b>05</b> Poste aérienne</span><span>FR · EN · PT-BR</span></figcaption>
-   </figure>
-  </section>
-<section class="study game flight" id="jeu" aria-labelledby="heading-5">
-   <div class="copy">
-    <div class="over"><span class="dot"></span>Film produit en 3D</div>
-    <h1 id="heading-5">Prêt pour le décollage.</h1>
-    <p>Le plateau se met en place, le moteur démarre et le courrier arrive à destination. La boîte, les cartes et le petit avion de Vol 07 existent uniquement en 3D.</p>
-    <div class="buttons"><button class="primary run" data-play="Lire la vidéo" data-pause="Pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg><span>Lire la vidéo</span></button></div>
-   </div>
-   <figure>
-    <div class="stage"><video playsinline controls controlslist="nodownload" preload="metadata" poster="vol07.webp" src="vol07.mp4" aria-label="Un biplan rouge survole six tuiles et livre une enveloppe. Les pièces claquent sur la table et le moteur se tait à l’arrivée.">Un biplan rouge survole six tuiles et livre une enveloppe. Les pièces claquent sur la table et le moteur se tait à l’arrivée.</video></div>
-    <figcaption><span><b>06</b> Vol 07</span><span>8 s · 3D</span></figcaption>
-   </figure>
-  </section></div>
- <div class="chooser"><div class="catalog"><span>Sélection de travaux</span><div class="arrows">
- <button class="previous" aria-label="Projet précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button class="next" aria-label="Projet suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
- </div></div><nav class="tiles" aria-label="Projets"><a href="#technique" class="tile" data-id="0"><img alt="" src="../roller/assembled.webp"><div><small>01</small><strong>Illustration 3D</strong></div></a>
-<a href="#produit" class="tile" data-id="1"><img alt="" src="place.webp"><div><small>02</small><strong>Démo produit</strong></div></a>
-<a href="#animation" class="tile" data-id="2"><img alt="" src="../bell/poster.webp"><div><small>03</small><strong>Animation 2D</strong></div></a>
-<a href="#interface" class="tile" data-id="3"><img alt="" src="../entretien/atelier.png"><div><small>04</small><strong>Interface web</strong></div></a>
-<a href="#langues" class="tile" data-id="4"><img alt="" src="languages.png"><div><small>05</small><strong>Adaptation</strong></div></a>
-<a href="#jeu" class="tile" data-id="5"><img alt="" src="vol07.webp"><div><small>06</small><strong>Jeu de société</strong></div></a></nav></div>
+<section class="hero" aria-labelledby="headline">
+ <picture><source media="(max-width:740px)" srcset="media/vol-sm.webp"><img src="media/vol.webp" fetchpriority="high" alt="Un biplan postal rouge survole les sommets de Vol 07." width="1860" height="845"></picture>
+ <div class="wrap backdrop"><div class="intro">
+  <div class="meta"><i></i>Studio indépendant  /  France</div>
+  <h1 id="headline">Design en<br><em>mouvement<span>.</span></em></h1>
+  <p>Je crée des films courts, des illustrations 3D et des interfaces pour montrer comment vos produits fonctionnent.</p>
+  <a class="show" href="#reel"><span class="disc"><svg class="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg></span>Voir la bande démo <span class="running">00:18</span></a>
+ </div></div>
+ <a class="feature" href="#jeu" aria-label="Vol 07 · Voir le projet">Vol 07 <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+</section>
+<section class="wrap work" id="work">
+ <div class="section-head"><h2>Projets choisis<sup>08</sup></h2>
+ <div class="filters" role="group" aria-label="Sélection de projets"><button data-filter="0" aria-pressed="true">Tous</button><button data-filter="1" aria-pressed="false">Animation</button><button data-filter="2" aria-pressed="false">3D</button><button data-filter="3" aria-pressed="false">Interfaces</button></div></div>
+ <div class="grid"><a class="tile sail" data-group="1" href="#escale">
+   <div class="art"><img src="media/anse.webp" alt="Un voilier sous spi orange au large d’une crique et une carte cadeau." decoding="async" >
+   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 62 46" fill="currentColor"><path d="M1 36 34 1 24 36ZM28 36 38 3l20 33ZM4 40h54l-9 5H12Z"/></svg><span>Anse <em>Libre</em></span></div>
+   <span class="time"><svg class="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg> 00:12</span>
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Anse Libre</h3><span>Film de voyage</span></div></a>
+<a class="tile bell" data-group="1" href="#animation">
+   <div class="art"><img src="../bell/poster.webp" alt="Un lièvre boxeur frappe un sac en mouvement. Il rate le deuxième coup, puis retrouve le rythme." decoding="async" >
+   
+   <span class="time"><svg class="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg> 00:07</span>
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Bell &amp; Bolt</h3><span>Jeu de rythme</span></div></a>
+<a class="tile vol" data-group="1 2" href="#jeu">
+   <div class="art"><img src="vol07.webp" alt="Un biplan rouge survole six tuiles et livre une enveloppe. Les pièces claquent sur la table et le moteur se tait à l’arrivée." decoding="async" loading="lazy">
+   
+   <span class="time"><svg class="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg> 00:08</span>
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Vol 07</h3><span>Film de jeu de société</span></div></a>
+<a class="tile wheel" data-group="2" href="#technique">
+   <div class="art"><img src="../roller/assembled.webp" alt="Galet démonté, avec les sept pièces alignées et numérotées." decoding="async" loading="lazy">
+   
+   
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Galet de guidage</h3><span>Illustration technique</span></div></a>
+<a class="tile pilates" data-group="1 3" href="#produit">
+   <div class="art"><img src="place.webp" alt="Camille n’a plus de crédit sur sa carte. Nour reçoit la dernière place et le cours affiche complet." decoding="async" loading="lazy">
+   
+   <span class="time"><svg class="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg> 00:13</span>
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Liste d’attente</h3><span>Démo de réservation</span></div></a>
+<a class="tile clock" data-group="1" href="#reveil">
+   <div class="art"><img src="../tique/pose.png" alt="Un petit réveil aux pieds turquoise s’éveille, puis s’endort." decoding="async" loading="lazy">
+   
+   <span class="time"><svg class="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8Z"/></svg> 00:03</span>
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Tique</h3><span>Boucle animée</span></div></a>
+<a class="tile clean" data-group="3" href="#interface">
+   <div class="art"><img src="../entretien/atelier.png" alt="Formulaire d’estimation de nettoyage avec résumé des prestations et budget mensuel." decoding="async" loading="lazy">
+   
+   
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Entretien de locaux</h3><span>Estimation en ligne</span></div></a>
+<a class="tile local" data-group="3" href="#langues">
+   <div class="art"><img src="languages.png" alt="Le bouton de récompense affiche Récupérer, Collect et Resgatar sans couper les mots." decoding="async" loading="lazy">
+   
+   
+   <i class="visit"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></i></div>
+   <div class="caption"><h3>Poste aérienne</h3><span>Localisation de jeu</span></div></a></div>
+ <p class="note">Études réalisées au studio, sur des produits fictifs.</p>
+</section>
+<section id="services"><div class="wrap services">
+ <div><div class="meta"><i></i>RuleBench Studio</div><h2>Prestations</h2></div>
+ <div class="accordions"><details open><summary><span>01</span>Films courts<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><div><p>Un lancement, une réservation ou un geste à montrer. Je prépare le scénario, le montage et les versions pour le web ou les réseaux sociaux.</p><small>Réseaux sociaux · Vidéos produit · Son</small></div></details><details ><summary><span>02</span>Illustration 3D<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><div><p>Une vue éclatée pour un catalogue ou un objet en mouvement pour une page produit. Je pars de vos références et de vos plans.</p><small>Vues techniques · Rendus · Animation</small></div></details><details ><summary><span>03</span>Interfaces multilingues<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><div><p>Je conçois des simulateurs de prix, des parcours de réservation et des démos interactives adaptés aux petits écrans.</p><small>Web · Jeux HTML5 · FR, EN, PT</small></div></details></div>
+</div></section>
+<section id="studio" class="wrap studio"><div><div class="meta"><i></i>Le studio</div><h2>Gilmar<br><em>Nogueira Junior</em></h2></div><p>Je suis Gilmar Nogueira Junior. Basé en France, je travaille en français, en anglais et en portugais. Vous échangez directement avec moi, du premier croquis à la livraison.</p></section>
 </main>
-<footer><span>Gilmar Nogueira Junior <i>·</i> France</span><span>Illustrations et concepts originaux. Les produits et les données de ces exemples sont fictifs.</span><a rel="noreferrer" href="https://docs.github.com/pages">Hébergement · GitHub Pages</a></footer>
-<dialog aria-label="Agrandir"><button aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button><img alt=""></dialog>
+<footer id="contact"><div class="wrap">
+ <div class="end"><div><h2>Un projet en tête<em> ?</em></h2>
+ <div class="contact"><a href="mailto:gilmar.gnjng@gmail.com?subject=Mon%20projet">gilmar.gnjng@gmail.com <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a>
+ <button id="copy" aria-label="Copier l’adresse" title="Copier l’adresse" data-done="Adresse copiée"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v12H9zM15 5V3H4v12h1"/></svg></button></div><output id="result" aria-live="polite"></output></div><p>Envoyez-moi une description de votre produit, le support visé et votre échéance. Je vous répondrai avec une proposition précise, un prix et un calendrier.</p></div>
+ <div class="bottom"><a class="brand" href="#home" aria-label="RuleBench Studio · Accueil"><svg xmlns="http://www.w3.org/2000/svg" width="56" height="48" viewBox="0 0 56 48" aria-hidden="true" fill="#ff804d"><path d="M1 7h30c12 0 17 11 10 20H28l7 14H23L12 20h17c3 0 3-4 0-4H6z"/><path d="M45 8c14 3 12 23 0 28H33l-4-7h11c10-4 7-15 5-21Z"/></svg><b>RuleBench<span> Studio</span></b></a><span>© 2026 Gilmar Nogueira Junior · France</span><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="top" href="#home" aria-label="Retour en haut"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
+</div></footer>
+<dialog id="viewer" aria-label="Le projet">
+ <div class="shell"><button class="close" aria-label="Fermer"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+ <article class="case wheel" data-hash="technique" data-index="0" hidden>
+  <div class="screen"><button type="button" class="zoom" aria-label="Agrandir"><img data-src="roller-fr.webp" alt="Galet démonté, avec les sept pièces alignées et numérotées."><img data-src="../roller/assembled.webp" alt="Galet orange assemblé autour de son roulement." hidden><i><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></i></button></div>
+  <div class="story"><div class="meta">Illustration 3D <i></i> 7 pièces</div><h2 tabindex="-1">Galet de guidage</h2>
+  <h3>Chaque pièce à sa place.</h3><p>Quel roulement va de quel côté ? Sur ce galet, sept repères relient les pièces de la vue éclatée au montage final.</p>
+  <div class="case-actions"><button class="action small switch" data-assembled="Voir le montage" data-exploded="Voir la vue éclatée">Voir le montage</button><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Galet%20de%20guidage">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#produit">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+<article class="case pilates" data-hash="produit" data-index="1" hidden>
+  <div class="screen"><video playsinline controls controlslist="nodownload" preload="none" poster="place.webp" data-src="place.mp4"  aria-label="Camille n’a plus de crédit sur sa carte. Nour reçoit la dernière place et le cours affiche complet."></video></div>
+  <div class="story"><div class="meta">Démo produit <i></i> 13 s · 9∶16</div><h2 tabindex="-1">Liste d’attente</h2>
+  <h3>Une place se libère. Et après ?</h3><p>Sur l’écran d’un studio de Pilates, on suit le passage de la liste d’attente à une réservation confirmée. Tout se comprend sans le son.</p>
+  <div class="case-actions"><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Liste%20d%E2%80%99attente">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#reveil">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+<article class="case bell" data-hash="animation" data-index="2" hidden>
+  <div class="screen"><video playsinline controls controlslist="nodownload" preload="none" poster="../bell/poster.webp" data-src="../bell/clip.mp4"  aria-label="Un lièvre boxeur frappe un sac en mouvement. Il rate le deuxième coup, puis retrouve le rythme."></video></div>
+  <div class="story"><div class="meta">Animation 2D <i></i> 6,8 s · 60 i/s</div><h2 tabindex="-1">Bell &amp; Bolt</h2>
+  <h3>Le coup qui rate.</h3><p>Une fraction de seconde de trop et le sac passe hors de portée. Les oreilles, les gants et le son de la cloche rendent le timing lisible, même à cette vitesse.</p>
+  <div class="case-actions"><a class="action small" href="punch.html?lang=fr">Tester un coup <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Bell%20%26%20Bolt">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#jeu">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+<article class="case clean" data-hash="interface" data-index="3" hidden>
+  <div class="screen"><button type="button" class="zoom" aria-label="Agrandir"><img data-src="../entretien/atelier.png" alt="Formulaire d’estimation de nettoyage avec résumé des prestations et budget mensuel."><i><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></i></button></div>
+  <div class="story"><div class="meta">Interface web <i></i> Aperçu web</div><h2 tabindex="-1">Entretien de locaux</h2>
+  <h3>Un devis qui se précise.</h3><p>Surface, fréquence, options. Dans cet exemple de site de nettoyage, le budget mensuel évolue au fil des choix, avant toute demande de contact.</p>
+  <div class="case-actions"><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Entretien%20de%20locaux">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#langues">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+<article class="case local" data-hash="langues" data-index="4" hidden>
+  <div class="screen"><button type="button" class="zoom" aria-label="Agrandir"><img data-src="languages.png" alt="Le bouton de récompense affiche Récupérer, Collect et Resgatar sans couper les mots."><i><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></i></button></div>
+  <div class="story"><div class="meta">Adaptation <i></i> FR · EN · PT-BR</div><h2 tabindex="-1">Poste aérienne</h2>
+  <h3>Trois langues. Un seul bouton.</h3><p>Une récompense à récupérer, quelques pixels pour le dire. La comparaison montre comment garder l’action lisible en français, en anglais et en portugais du Brésil.</p>
+  <div class="case-actions"><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Poste%20a%C3%A9rienne">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#escale">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+<article class="case vol" data-hash="jeu" data-index="5" hidden>
+  <div class="screen"><video playsinline controls controlslist="nodownload" preload="none" poster="vol07.webp" data-src="vol07.mp4"  aria-label="Un biplan rouge survole six tuiles et livre une enveloppe. Les pièces claquent sur la table et le moteur se tait à l’arrivée."></video></div>
+  <div class="story"><div class="meta">Jeu de société <i></i> 8 s · 3D</div><h2 tabindex="-1">Vol 07</h2>
+  <h3>Prêt pour le décollage.</h3><p>Le plateau se met en place, le moteur démarre et le courrier arrive à destination. La boîte, les cartes et le petit avion de Vol 07 existent uniquement en 3D.</p>
+  <div class="case-actions"><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Vol%2007">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#technique">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+<article class="case sail" data-hash="escale" data-index="6" hidden>
+  <div class="screen"><video playsinline controls controlslist="nodownload" preload="none" poster="media/anse-fr.webp" data-src="media/anse-fr.mp4"  aria-label="Un voilier sous spi orange au large d’une crique et une carte cadeau."></video></div>
+  <div class="story"><div class="meta">Film de voyage <i></i> 12 s · 9∶16</div><h2 tabindex="-1">Anse Libre</h2>
+  <h3>Offrir le large.</h3><p>Une sortie en mer à offrir sans imposer de date. Dans ce film vertical, la carte cadeau déroule le parcours en douze secondes, même sans le son.</p>
+  <div class="case-actions"><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Anse%20Libre">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#animation">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+<article class="case clock" data-hash="reveil" data-index="7" hidden>
+  <div class="screen"><video playsinline controls controlslist="nodownload" preload="none" poster="../tique/pose.png" data-src="../tique/tique.mp4" loop aria-label="Un petit réveil aux pieds turquoise s’éveille, puis s’endort."></video></div>
+  <div class="story"><div class="meta">Personnage animé <i></i> 2,9 s · 60 i/s</div><h2 tabindex="-1">Tique</h2>
+  <h3>Encore cinq minutes.</h3><p>Une sonnerie, un clin d’œil et le réveil se rendort. Les dernières images rejoignent les premières pour une boucle sans coupure.</p>
+  <div class="case-actions"><a class="ask" href="mailto:gilmar.gnjng@gmail.com?subject=Une%20demande%20pour%20un%20projet%20similaire%20%C2%B7%20Tique">Parler du projet <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5H6m13 0v13"/></svg></a></div>
+  <div class="case-links"><nav class="langs" aria-label="Langues"><a lang="fr" hreflang="fr" href="index.html" data-ids="technique produit animation interface langues jeu escale reveil" aria-current="true">FR</a><a lang="en" hreflang="en" href="en/index.html" data-ids="technical product motion web localisation tabletop sailing clock" >EN</a><a lang="pt" hreflang="pt" href="pt/index.html" data-ids="tecnica produto animacao site idiomas jogo passeio relogio" >PT</a></nav><a class="go" href="#interface">Projet suivant <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></article>
+ <article class="case reel" data-hash="reel" hidden><div class="screen"><video playsinline controls controlslist="nodownload" preload="none" data-src="reel.mp4" poster="vol07.webp" aria-label="Vol 07, Tique et Bell & Bolt en dix-huit secondes."></video></div>
+ <div class="story"><h2 tabindex="-1">Bande démo <span>00:18</span></h2><a href="#work" class="go">Tous les projets <svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article>
+ </div>
+</dialog>
+<noscript><a class="fallback" href="reel.html">Voir la bande démo</a></noscript>
 </body></html>
