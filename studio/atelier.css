@@ -127,6 +127,41 @@ footer{color:var(--paper);background:var(--sky)}
 .bottom>span{font-size:13px;opacity:.8;margin-right:auto}
 .bottom .brand{font-size:20px}
 .fallback{display:block;position:fixed;inset:10px auto auto 10px;background:var(--paper);padding:10px;z-index:10}
+.pastry.tile{grid-column:1/-1}
+.pastry .art{aspect-ratio:1800/850;background:#e7e0d5}
+.pastry .art img{object-fit:contain}
+.pastry .visit{bottom:6%;right:2%}
+.pastry .screen{background:#e7e0d5}
+.swipe{display:block;width:min(100%,108svh);padding-bottom:32px;position:relative}
+.slide-crop{display:block;width:52%;margin:0 auto;overflow:hidden}
+.slide-crop img{width:300%;max-width:none;transform:translateX(0);transition:transform .43s cubic-bezier(.2,.8,.2,1)}
+.swipe[data-page="2"] img{transform:translateX(-33.33333%)}
+.swipe[data-page="3"] img{transform:translateX(-66.66667%)}
+.step{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:14px;color:var(--ink);background:var(--paper);padding:10px 20px;font-size:13px;border-radius:60px}
+.step svg{transition:transform .2s}
+.swipe:hover .step svg{transform:translateX(4px)}
+@media(max-width:1060px) and (min-width:881px){
+ .section-head h2{font-size:35px}
+ .filters button{padding-inline:.84em}
+ .slide-crop{width:76%}
+}
+@media(max-width:880px){
+ .slide-crop{width:86%}
+}
+@media(max-width:740px){
+ .swipe{width:min(100%,49svh)}
+ .slide-crop{width:74%}
+ .pastry .art{aspect-ratio:1.75}
+ .pastry .art img{object-fit:cover}
+ .pastry .visit{right:4%}
+ .filters{row-gap:5px}
+ .filters button{padding-inline:.67em;font-size:13px}
+}
+@media(max-width:420px){
+ .filters{width:100%;margin-left:0;justify-content:space-between}
+ .filters button{font-size:clamp(11.5px,3.35vw,14px);padding-inline:.47em;letter-spacing:-.025em}
+}
+@media(max-width:355px){.filters button{font-size:11.5px;padding-inline:.35em}}
 /* Project viewer */
 dialog{padding:0;border:none;border-radius:18px;color:var(--ink);background:var(--bg);max-height:92svh;width:min(1250px,93vw);max-width:none;overscroll-behavior:contain}
 dialog::backdrop{background:#00191fca;backdrop-filter:blur(8px)}

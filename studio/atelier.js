@@ -104,6 +104,24 @@
  window.addEventListener('popstate',route)
  if(find(location.hash))state(location.hash,true,'direct')
  route()
+ const slides=$('.swipe')
+ let finger=null,lastSwipe=-1000
+ function advance(step=1){
+   const page=(Number(slides.dataset.page||1)-1+step+3)%3+1
+   slides.dataset.page=page
+   $('.step b',slides).textContent='0'+page+' / 03'
+ }
+ if(slides) {
+   slides.addEventListener('touchstart',ev=>{finger=ev.touches.length===1?ev.touches[0]:null},{passive:true})
+   slides.addEventListener('touchend',ev=>{
+     if(!finger)return
+     const x=ev.changedTouches[0].clientX-finger.clientX,y=ev.changedTouches[0].clientY-finger.clientY
+     if(Math.abs(x)>35&&Math.abs(x)>1.3*Math.abs(y)){advance(x<0?1:-1);lastSwipe=performance.now()}
+     finger=null
+   },{passive:true})
+   slides.onkeydown=ev=>{if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();advance(ev.key==='ArrowRight'?1:-1)}}
+   slides.onclick=()=>{if(performance.now()-lastSwipe>400)advance()}
+ }
  const flip=$('.switch')
  flip.onclick=()=>{
    const [plate,assembly]=$$('.wheel .zoom img')
