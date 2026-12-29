@@ -1,0 +1,26 @@
+# Three settled API requests and zero organic sales
+
+**RuleBench Studio • 29 December 2026**  
+An x402 payment reconciliation sample from our own time-zone API on Base.
+
+Three testing services each paid 0.01 USDC after we asked them to test our endpoint. All three transfers reached the advertised address. None is evidence of a customer finding the service independently.
+
+| Test service | UTC | Transaction by block | Log index | Expected µUSDC | Matched µUSDC |
+|---|---|---:|---:|---:|---:|
+| Settled | 19:18:21 | [76907628](https://basescan.org/tx/0xd4e67bfee1f17a8e571f3ecd1f729cfdf7e28437074a5381859c09a72528690c) | 11 | 10,000 | 10,000 |
+| BotsRated | 19:36:28 | [76913065](https://basescan.org/tx/0x0d34f17d41eac80f4f069b966f5005743e54995a2a3f5dcffa5ec42e3eae0b71) | 10 | 10,000 | 10,000 |
+| CORTX | 21:25:16 | [76945705](https://basescan.org/tx/0x8cca69fbc10439abe1c5baf04e9ecc67c9d10edc5d515f593e6af2b8a73e9779) | 33 | 10,000 | 10,000 |
+
+## Findings
+
+- Three unique orders, three successful transactions and three distinct USDC senders. The log indices above are decimal, block-wide indices.
+- 30,000 micro-USDC expected and matched, equivalent to **0.030000 USDC**. No duplicate event, missing receipt or amount discrepancy in this set.
+- Both mainnet.base.org and base-rpc.publicnode.com reported finalized block 76,958,573 at the check. Each source returned the same canonical block hashes as the receipts for all three transfers.
+
+## What this proves
+
+The sample covers incoming native USDC on Base (chain 8453). Each order was checked against a specific transaction, token, destination, amount and log entry. The test service names come from our submission records. The chain itself does not identify a paying organization.
+
+This is a three-order comparison. A complete treasury window would need a separate start and end block and checks for transfers missing from the order list. A payment log alone cannot prove delivery quality, profit or a recurring customer.
+
+[Separate example of a synthetic supplier check for procurement agents](https://rulebench-agents.gilmargnj.chatgpt.site/)
