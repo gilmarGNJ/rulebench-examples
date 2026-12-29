@@ -4,6 +4,12 @@ Small, independent engineering samples built with AI assistance. They use synthe
 
 If a demo helped you ship a fix or teach a class, you can [pay what you like for the examples via PayPal](https://paypal.me/gilmarnog). The examples remain free to try. This is optional support for RuleBench Studio’s work and does not order custom work or unlock the agency editor.
 
+## French company checks for procurement and CRM agents
+
+[Explore Company Check](https://rulebench-agents.gilmargnj.chatgpt.site/) with four synthetic SIREN and SIRET examples. See how a purchasing agent can distinguish a registered office from another establishment, flag a closed site and handle a registry timeout. The examples return JSON and require no account or payment. They cannot verify a real supplier.
+
+[OpenAPI 3.1](https://rulebench-agents.gilmargnj.chatgpt.site/openapi.json) · [Agent guide](https://rulebench-agents.gilmargnj.chatgpt.site/llms.txt) · [Read a sample response](https://rulebench-agents.gilmargnj.chatgpt.site/examples/branch.json) · [Preview status](https://rulebench-agents.gilmargnj.chatgpt.site/status.json)
+
 ## Side A
 
 [Create a portable playlist](https://gilmargnj.github.io/rulebench-examples/playlist/) in English, French or Portuguese. Choose the audio files in one folder, adjust their order and save the UTF-8 playlist next to them. The playlist uses relative paths, so the folder can move to another drive. Only file names are used. You can also save [the standalone HTML](playlist/index.html) and run it offline.
