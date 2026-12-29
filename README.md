@@ -10,6 +10,27 @@ If a demo helped you ship a fix or teach a class, you can [pay what you like for
 
 [OpenAPI 3.1](https://rulebench-agents.gilmargnj.chatgpt.site/openapi.json) · [Agent guide](https://rulebench-agents.gilmargnj.chatgpt.site/llms.txt) · [Read a sample response](https://rulebench-agents.gilmargnj.chatgpt.site/examples/branch.json) · [Preview status](https://rulebench-agents.gilmargnj.chatgpt.site/status.json)
 
+### Try the same four cases in an MCP client
+
+[Inspect the single-file stdio server](./company-check-demo.mjs) and save a local copy. With Node.js 22, run `node company-check-demo.mjs --check` to print the expected outcomes. No packages, network access, supplier data or credentials are needed.
+
+For a local MCP client, choose stdio, set the command to `node` and pass the absolute path of the file as the only argument. Omit `--check` in the client. A typical entry looks like this:
+
+```json
+{
+  "mcpServers": {
+    "rulebench-demo": {
+      "command": "node",
+      "args": ["/absolute/path/to/company-check-demo.mjs"]
+    }
+  }
+}
+```
+
+Ask the client to call `rulebench_company_example` with `{"scenario":"branch"}`. The branch is active but the order requested a registered office. Expect `REVIEW` with reason `head_office_mismatch`. Then compare it with `head-office` (MATCH), `closed` (REVIEW) and `unavailable` (UNKNOWN). Each response is marked synthetic. Use the scenarios to check how an agent handles uncertainty without changing a supplier record.
+
+[Discuss a scoped pilot with RuleBench Studio](https://gilmargnj.github.io/rulebench-examples/studio/en/#contact). Describe the decision your agent needs to make. Keep customer records, credentials and payment headers private.
+
 ## Side A
 
 [Create a portable playlist](https://gilmargnj.github.io/rulebench-examples/playlist/) in English, French or Portuguese. Choose the audio files in one folder, adjust their order and save the UTF-8 playlist next to them. The playlist uses relative paths, so the folder can move to another drive. Only file names are used. You can also save [the standalone HTML](playlist/index.html) and run it offline.
