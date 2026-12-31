@@ -20,6 +20,12 @@ If a demo helped you ship a fix or teach a class, you can [pay what you like for
 | [Compare Brazilian food imports by product and country of origin](https://rulebench-agents.gilmargnj.chatgpt.site/buy#brazil) | 0.25 USDC |
 | [Find French RappelConso notice references for 1–10 public GTINs](https://rulebench-agents.gilmargnj.chatgpt.site/buy#notices) | 0.05 USDC |
 
+**Could yesterday’s disputed payment look clean today?** Two fictional orders claim one transfer. Today’s file drops the second order. The first transfer still matches, but the original conflict remains open.
+
+1. [Reconcile 2–6 claims](https://rulebench-agents.gilmargnj.chatgpt.site/buy#reconcile) for 0.20 USDC. Keep the returned `snapshot` locally and store its checksum separately.
+2. To [check one transfer](https://rulebench-agents.gilmargnj.chatgpt.site/buy#receipt) against that file for 0.04 USDC, send `priorBatch` with `requireHistory: true`. Confirm `X-RuleBench-History: loaded` on the unsigned quote before authorizing payment. Stop if the file is missing.
+3. Try `x-history-example` under `POST /v1/base/receipt` in the [OpenAPI document](https://rulebench-agents.gilmargnj.chatgpt.site/openapi.json). The expected paid result pairs `MATCH` with `OPEN_REVIEW` for orders 1 and 2. A quote is free. This compares one supplied file and never authorizes another credit.
+
 **Before a recall lookup** check the [source status](https://rulebench-agents.gilmargnj.chatgpt.site/v1/france/notice-source) for free. Coverage is partial. An empty result costs the same and cannot establish product safety. A person must check the notice and lot.
 
 **When does an import cost signal need a second look?** Across 33 food codes and four overlapping windows ending in November 2026, the change in aggregate FOB value per kilogram ran in the opposite direction from the fixed-origin comparison in 9 of 116 comparable cases. Another 16 lacked sufficient coverage. The inputs come from [Brazil’s official trade statistics](https://comexstat.mdic.gov.br/). [Check coverage in English](https://rulebench-agents.gilmargnj.chatgpt.site/brazil) or [português](https://rulebench-agents.gilmargnj.chatgpt.site/brasil) for free. The same [JSON coverage](https://rulebench-agents.gilmargnj.chatgpt.site/brazil.json) includes available fixed-origin windows for each code. A report compares the same months a year apart. It cannot establish a supplier’s price or explain why the mix changed.
