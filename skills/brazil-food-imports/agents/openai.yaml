@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brazil Food Imports"
+  short_description: "Compare historical import values and origin mix by NCM"
+  default_prompt: "Use $brazil-food-imports to check coverage and quote a historical comparison for NCM 08111000 without spending."

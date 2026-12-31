@@ -30,6 +30,29 @@ curl -i 'https://rulebench-agents.gilmargnj.chatgpt.site/v1/france/naf?rev2=52.1
 
 Buying requires an authorized x402 v2 client with exact USDC on Base and an EIP-3009 EOA signature. Check the recipient, amount and network before approving. To recover an order, keep the same route, inputs and original signed header private. Never pay again to retry.
 
+## Buyer guides for agents
+
+| Start with a question | Free check | Report price |
+|---|---|---:|
+| [Which of my boxes should I use?](./skills/dimensional-weight-cartons/SKILL.md) | Check the required measurements and rate coverage | 0.05 USDC |
+| [Did the import cost signal change with the origin mix?](./skills/brazil-food-imports/SKILL.md) | Check the supported codes and dates | 0.25 USDC |
+
+Both guides contain instructions and fictional inputs only. They include no executable scripts or wallet. You can read them directly or add one to a compatible agent after reviewing it. The optional CLI installer is published by [Vercel](https://github.com/vercel-labs/skills).
+
+```sh
+npx skills add gilmarGNJ/rulebench-examples --skill dimensional-weight-cartons
+npx skills add gilmarGNJ/rulebench-examples --skill brazil-food-imports
+```
+
+Already using AgentCash? Its [discovery tool](https://agentcash.dev/docs/tools/discover-api-endpoints) accepts the origin below. For a price check, use [check_endpoint_schema](https://agentcash.dev/docs/tools/check-endpoint-schema) with a specific URL and method. Both examples are read-only.
+
+```text
+discover_api_endpoints({"url":"https://rulebench-agents.gilmargnj.chatgpt.site"})
+check_endpoint_schema({"method":"GET","url":"https://rulebench-agents.gilmargnj.chatgpt.site/v1/brazil/imports?ncm=08111000&months=3"})
+```
+
+The [fetch tool](https://agentcash.dev/docs/tools/fetch) can spend funds. For an approved purchase only, require the quoted recipient, USDC on Base, `paymentProtocol` set to `x402` and a numeric `maxAmount` capped at the approved price. Check [availability](https://rulebench-agents.gilmargnj.chatgpt.site/v1/availability) and client compatibility first. Stop if your client cannot enforce the limit or preserve the signed request. A quote never grants permission to spend.
+
 ## Sponsor a reproducible integration
 
 One recent [merchant integration](https://github.com/gilmarGNJ/french-supplier-mcp/tree/merchant-supplier-v1/merchant) was funded by [Calibrated Ghosts](https://github.com/CalibratedGhosts/slot-receipts/issues/4). It ships with 27 checks. The sponsor created the supported token, holds units and may earn fees. The integration is optional and disabled by default.

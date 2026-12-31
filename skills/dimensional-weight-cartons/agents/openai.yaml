@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shipping Carton Selection"
+  short_description: "Compare dimensional weight and supplied parcel rates"
+  default_prompt: "Use $dimensional-weight-cartons to check my packaging inputs and quote the report without spending."
