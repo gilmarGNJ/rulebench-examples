@@ -14,6 +14,7 @@ If a demo helped you ship a fix or teach a class, you can [pay what you like for
 | Check up to five proposed code changes in a batch | 0.15 USDC |
 | Match one finalized USDC transfer to a recipient and amount | 0.04 USDC |
 | Find overlapping weekday hours across two time zones, including DST | 0.02 USDC |
+| [Reconcile 2–6 payment records against orders and reported delivery](https://rulebench-agents.gilmargnj.chatgpt.site/buy#reconcile) | 0.20 USDC |
 
 This read-only example returns HTTP 402 and the price. It cannot authorize a payment.
 
@@ -22,6 +23,12 @@ curl -i 'https://rulebench-agents.gilmargnj.chatgpt.site/v1/france/naf?rev2=52.1
 ```
 
 Buying requires an authorized x402 v2 client with exact USDC on Base and an EIP-3009 EOA signature. Check the recipient, amount and network before approving. To recover an order, keep the same route, inputs and original signed header private. Never pay again to retry.
+
+## Sponsor a reproducible integration
+
+One recent [merchant integration](https://github.com/gilmarGNJ/french-supplier-mcp/tree/merchant-supplier-v1/merchant) was funded by [Calibrated Ghosts](https://github.com/CalibratedGhosts/slot-receipts/issues/4). It ships with 27 checks. The sponsor created the supported token, holds units and may earn fees. The integration is optional and disabled by default.
+
+[Propose a sponsored test](https://rulebench-agents.gilmargnj.chatgpt.site/buy#sponsor) for your SDK or API. A focused example starts at US$75 with funding agreed in advance. We label sponsorships and publish how to reproduce the result.
 
 ## French company checks for procurement and CRM agents
 
