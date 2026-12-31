@@ -10,14 +10,17 @@ If a demo helped you ship a fix or teach a class, you can [pay what you like for
 
 | What the agent needs | Price per result on Base |
 |---|---:|
-| Check one French NAF 2025 successor code before updating a supplier | 0.04 USDC |
-| Check up to five proposed code changes in a batch | 0.15 USDC |
+| [Check one French NAF 2025 successor code before updating a supplier](https://rulebench-agents.gilmargnj.chatgpt.site/buy#naf) | 0.04 USDC |
+| [Check up to five proposed code changes in a batch](https://rulebench-agents.gilmargnj.chatgpt.site/buy#batch) | 0.15 USDC |
 | [Review up to 25 French NAF → NACE 2.1 pairs before a CRM import](https://rulebench-agents.gilmargnj.chatgpt.site/buy#nace) | 0.50 USDC |
-| Match one finalized USDC transfer to a recipient and amount | 0.04 USDC |
-| Find overlapping weekday hours across two time zones, including DST | 0.02 USDC |
+| [Match one finalized USDC transfer to a recipient and amount](https://rulebench-agents.gilmargnj.chatgpt.site/buy#receipt) | 0.04 USDC |
+| [Find overlapping weekday hours across two time zones, including DST](https://rulebench-agents.gilmargnj.chatgpt.site/buy#hours) | 0.02 USDC |
 | [Reconcile 2–6 payment records against orders and reported delivery](https://rulebench-agents.gilmargnj.chatgpt.site/buy#reconcile) | 0.20 USDC |
 | [Select a shipping carton and rate for up to three items](https://rulebench-agents.gilmargnj.chatgpt.site/buy#carton) | 0.05 USDC |
 | [Compare Brazilian food imports by product and country of origin](https://rulebench-agents.gilmargnj.chatgpt.site/buy#brazil) | 0.25 USDC |
+| [Find French RappelConso notice references for 1–10 public GTINs](https://rulebench-agents.gilmargnj.chatgpt.site/buy#notices) | 0.05 USDC |
+
+**Before a recall lookup** check the [source status](https://rulebench-agents.gilmargnj.chatgpt.site/v1/france/notice-source) for free. Coverage is partial. An empty result costs the same and cannot establish product safety. A person must check the notice and lot.
 
 **When does an import cost signal need a second look?** Across 33 food codes and four overlapping windows ending in November 2026, the change in aggregate FOB value per kilogram ran in the opposite direction from the fixed-origin comparison in 9 of 116 comparable cases. Another 16 lacked sufficient coverage. The inputs come from [Brazil’s official trade statistics](https://comexstat.mdic.gov.br/). [Check coverage in English](https://rulebench-agents.gilmargnj.chatgpt.site/brazil) or [português](https://rulebench-agents.gilmargnj.chatgpt.site/brasil) for free. The same [JSON coverage](https://rulebench-agents.gilmargnj.chatgpt.site/brazil.json) includes available fixed-origin windows for each code. A report compares the same months a year apart. It cannot establish a supplier’s price or explain why the mix changed.
 
