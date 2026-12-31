@@ -1,6 +1,6 @@
 # RuleBench examples
 
-Small, independent engineering samples built with AI assistance. They use synthetic inputs, work without an account and contain no client work.
+Small, independent engineering samples built with AI assistance. The demos use synthetic inputs and work without an account. The research notes use public data and our own test receipts. No client work is included.
 
 If a demo helped you ship a fix or teach a class, you can [pay what you like for the examples via PayPal](https://paypal.me/gilmarnog). The examples remain free to try. This is optional support for RuleBench Studio’s work and does not order custom work or unlock the agency editor.
 
@@ -36,6 +36,8 @@ Ask the client to call `rulebench_company_example` with `{"scenario":"branch"}`.
 ## Did the buyer receive a result?
 
 [Check the evidence from three paid x402 test calls](./base-reconciliation.md#which-payment-records-also-show-delivery). All three payments settled. The archived reports supported different conclusions about delivery. Browse the [fictional JSON example](./receipt-review.json) for a completed response, an error with a saved result and a payment with no delivery record.
+
+Read [our one-day study of 64 payment addresses](./x402-buyer-counts.md). Of 34 transfers above 1 USDC at a listed price, four remained after we checked for two-way flows, timing patterns and dependence on one payer. The study uses aggregate public data.
 
 ## Side A
 
