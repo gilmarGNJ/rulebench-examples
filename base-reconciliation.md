@@ -23,4 +23,18 @@ The sample covers incoming native USDC on Base (chain 8453). Each order was chec
 
 This is a three-order comparison. A complete treasury window would need a separate start and end block and checks for transfers missing from the order list. A payment log alone cannot prove delivery quality, profit or a recurring customer.
 
+## Which payment records also show delivery?
+
+On 31 December I checked the archived test results against the three payments above. Two test reports, covering 0.02 USDC, recorded a valid response. For the other 0.01 USDC I had a successful payment and a note that the test passed. The archive lacked a separate machine-readable delivery report for that order. That gap does not establish a failed delivery.
+
+A team operating a paid API faces a more expensive version of this problem when a long job finishes and the caller times out. A receipt can tell you the money moved. It cannot tell you whether the result is still available or whether the buyer got a usable answer.
+
+[Inspect a fictional three-row report](./receipt-review.json). The example keeps confirmed payments separate from reported client outcomes. It contains no customer payloads and asks for no wallet connection.
+
+### A pilot for an x402 integration
+
+For **€95 before tax**, I’ll compare one integration run against six tailored fictional cases. You receive a short report covering payment status, retained results, evidence gaps and possible duplicate charges. The review requires no live purchase. Scope, invoicing and prepayment must be confirmed before work begins.
+
+[Ask RuleBench Studio about a receipt review](https://gilmargnj.github.io/rulebench-examples/studio/en/#contact). Mention the kind of operation you sell and what a failed delivery costs to repeat. Please leave out customer records, request logs, payment headers and wallet details.
+
 [Separate example of a synthetic supplier check for procurement agents](https://rulebench-agents.gilmargnj.chatgpt.site/)
