@@ -12,6 +12,7 @@ If a demo helped you ship a fix or teach a class, you can [pay what you like for
 |---|---:|
 | Check one French NAF 2025 successor code before updating a supplier | 0.04 USDC |
 | Check up to five proposed code changes in a batch | 0.15 USDC |
+| [Review up to 25 French NAF → NACE 2.1 pairs before a CRM import](https://rulebench-agents.gilmargnj.chatgpt.site/buy#nace) | 0.50 USDC |
 | Match one finalized USDC transfer to a recipient and amount | 0.04 USDC |
 | Find overlapping weekday hours across two time zones, including DST | 0.02 USDC |
 | [Reconcile 2–6 payment records against orders and reported delivery](https://rulebench-agents.gilmargnj.chatgpt.site/buy#reconcile) | 0.20 USDC |
@@ -29,6 +30,8 @@ curl -i 'https://rulebench-agents.gilmargnj.chatgpt.site/v1/france/naf?rev2=52.1
 ```
 
 Buying requires an authorized x402 v2 client with exact USDC on Base and an EIP-3009 EOA signature. Check the recipient, amount and network before approving. To recover an order, keep the same route, inputs and original signed header private. Never pay again to retry.
+
+**Using mppx 0.26.0?** For these Base endpoints, explicitly enable x402 on the [HTTP transport](https://github.com/wevm/mppx/blob/mppx%400.26.0/src/client/Transport.ts#L92-L110) with an [EVM exact charge client](https://github.com/wevm/mppx/blob/mppx%400.26.0/src/evm/client/Charge.ts#L15-L36). This is a protocol compatibility note from source review. No live purchase was made with that client. The store currently accepts Base USDC only.
 
 ## Buyer guides for agents
 
