@@ -11,6 +11,7 @@ Use this for a sourcing agent that needs to know whether a change in aggregate i
 
 1. Ask for the confirmed eight-digit NCM as a string and the desired window. Preserve leading zeros. Never infer a code from a product name. Brazilian exports, confidential supplier data and customs advice are out of scope.
 2. Check [free coverage and dates](https://rulebench-agents.gilmargnj.chatgpt.site/brazil.json). The current snapshot covers 33 food codes and matched 1, 3, 6 or 11 month periods ending November 2025 and November 2026. A calendar year or a quarter ending in December is not covered. Never substitute a different code or period silently.
+   Check `fixedOriginsAvailableForMonths[ncm]` for the requested window. If absent from that list, the core comparison is still available at full price, but the fixed-origin change will be null. If the task requires that measure, stop before buying. The [English selector](https://rulebench-agents.gilmargnj.chatgpt.site/brazil) and [seletor em português](https://rulebench-agents.gilmargnj.chatgpt.site/brasil) show the same coverage.
 3. For an existing report, analyze it directly. For coverage only, provide the matching dates with no purchase. For unsupported requests, explain the limit and point to [Comex Stat](https://comexstat.mdic.gov.br/). The underlying official data are publicly available. RuleBench charges for processing and the prepared comparison.
 
 ### Example request
