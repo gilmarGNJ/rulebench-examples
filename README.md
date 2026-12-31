@@ -15,6 +15,12 @@ If a demo helped you ship a fix or teach a class, you can [pay what you like for
 | Match one finalized USDC transfer to a recipient and amount | 0.04 USDC |
 | Find overlapping weekday hours across two time zones, including DST | 0.02 USDC |
 | [Reconcile 2–6 payment records against orders and reported delivery](https://rulebench-agents.gilmargnj.chatgpt.site/buy#reconcile) | 0.20 USDC |
+| [Select a shipping carton and rate for up to three items](https://rulebench-agents.gilmargnj.chatgpt.site/buy#carton) | 0.05 USDC |
+| [Compare Brazilian food imports by product and country of origin](https://rulebench-agents.gilmargnj.chatgpt.site/buy#brazil) | 0.25 USDC |
+
+**When does an import cost signal need a second look?** Across 33 food codes and four overlapping windows ending in November 2026, the change in aggregate FOB value per kilogram ran in the opposite direction from the fixed-origin comparison in 9 of 116 comparable cases. Another 16 lacked sufficient coverage. The inputs come from [Brazil’s official trade statistics](https://comexstat.mdic.gov.br/). [Coverage and supported windows](https://rulebench-agents.gilmargnj.chatgpt.site/brazil.json) are free to check. A report compares the same months a year apart. It cannot establish a supplier’s price or explain why the mix changed.
+
+[OpenAPI for agents](https://rulebench-agents.gilmargnj.chatgpt.site/openapi.json) · [Payment and retry guide](https://rulebench-agents.gilmargnj.chatgpt.site/llms.txt)
 
 This read-only example returns HTTP 402 and the price. It cannot authorize a payment.
 
