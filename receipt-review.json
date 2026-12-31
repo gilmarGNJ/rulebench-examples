@@ -1,0 +1,52 @@
+{
+  "name": "RuleBench Receipt Review",
+  "version": "0.1.0",
+  "example": "fictional",
+  "network": "Base",
+  "asset": "USDC",
+  "decimals": 6,
+  "evaluates": "How payment evidence and delivery evidence compare for an individual operation.",
+  "payments_accepted_here": false,
+  "uploads_accepted_here": false,
+  "summary": {
+    "payments_matched": 3,
+    "matched_micro": 450000,
+    "client_acceptance_reported_micro": 150000,
+    "delivery_review_micro": 300000
+  },
+  "sample_rows": [
+    {
+      "operation": "alpha",
+      "matched_micro": 150000,
+      "delivery_signal": "Client reported a valid completed response",
+      "result": "accepted_reported"
+    },
+    {
+      "operation": "bravo",
+      "matched_micro": 150000,
+      "delivery_signal": "HTTP 502, result reported as retained",
+      "result": "check_saved_result"
+    },
+    {
+      "operation": "charlie",
+      "matched_micro": 150000,
+      "delivery_signal": "No corresponding delivery record",
+      "result": "receipt_only"
+    }
+  ],
+  "limitations": [
+    "A transfer alone cannot establish receipt of a usable response.",
+    "A missing delivery record does not establish a failure.",
+    "No independent buyer authentication or finality assessment."
+  ],
+  "calls_to_seller": 0,
+  "refunds": 0,
+  "payments_initiated": 0,
+  "commercial_enquiry": {
+    "subject": "Receipt Review pilot",
+    "scope": "Six synthetic cases for one integration and a written comparison of one run.",
+    "price_before_tax_eur": "95.00",
+    "terms": "Scope, invoicing and prepayment require confirmation.",
+    "contact": "https://gilmargnj.github.io/rulebench-examples/studio/en/#contact"
+  }
+}
