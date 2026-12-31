@@ -31,6 +31,12 @@ A team operating a paid API faces a more expensive version of this problem when 
 
 [Inspect a fictional three-row report](./receipt-review.json). The example keeps confirmed payments separate from reported client outcomes. It contains no customer payloads and asks for no wallet connection.
 
+### When a receipt appears twice
+
+I ran these three records through the batch checker using two reported acceptances and one unknown outcome. It matched 0.03 USDC once, linked 0.02 to reported acceptances and left 0.01 for review. Then I added a fourth **fictional** order pointing to the first transfer. The matched total stayed at 0.03. The amount flagged for review rose to 0.02 because two orders claimed the same transfer. No new money moved.
+
+[Reconcile two to six payment records](https://rulebench-agents.gilmargnj.chatgpt.site/buy#reconcile) for one recipient at 0.20 USDC per report, or [check a single transfer](https://rulebench-agents.gilmargnj.chatgpt.site/buy#receipt) for 0.04 USDC. Quotes are free. The batch compares public transfers and the outcomes your application supplies. It cannot verify delivery on its own. Use temporary row numbers and leave out customer data.
+
 ### A pilot for an x402 integration
 
 For **€95 before tax**, I’ll compare one integration run against six tailored fictional cases. You receive a short report covering payment status, retained results, evidence gaps and possible duplicate charges. The review requires no live purchase. Scope, invoicing and prepayment must be confirmed before work begins.
