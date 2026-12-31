@@ -33,6 +33,10 @@ Ask the client to call `rulebench_company_example` with `{"scenario":"branch"}`.
 
 [Discuss a scoped pilot with RuleBench Studio](https://gilmargnj.github.io/rulebench-examples/studio/en/#contact). Describe the decision your agent needs to make. Keep customer records, credentials and payment headers private.
 
+## Did the buyer receive a result?
+
+[Check the evidence from three paid x402 test calls](./base-reconciliation.md#which-payment-records-also-show-delivery). All three payments settled. The archived reports supported different conclusions about delivery. Browse the [fictional JSON example](./receipt-review.json) for a completed response, an error with a saved result and a payment with no delivery record.
+
 ## Side A
 
 [Create a portable playlist](https://gilmargnj.github.io/rulebench-examples/playlist/) in English, French or Portuguese. Choose the audio files in one folder, adjust their order and save the UTF-8 playlist next to them. The playlist uses relative paths, so the folder can move to another drive. Only file names are used. You can also save [the standalone HTML](playlist/index.html) and run it offline.
