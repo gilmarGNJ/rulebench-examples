@@ -1,6 +1,6 @@
 # Can you count x402 buyers from transfer logs?
 
-I checked 26,792 incoming USDC transfer events at 64 payment addresses on Base over one day. **34 transfers above 1 USDC matched a listed price at the right address. After two further checks, four still matched.** Those four came from two senders. All four could map to more than one route.
+I checked 26,792 incoming USDC transfer events at 64 payment addresses on Base over one day. **34 transfers above 1 USDC matched a listed price at the right address. Of those, 28 had one candidate route and six had two.** Four transfers from two senders remained after excluding two-way pairs, regular payments and the largest payer per address. Each of the four had two candidate routes.
 
 The distinction matters when deciding what to build. A credit purchase can cover hundreds of calls. An integration test can leave the same receipt as a recurring order. In our own [three paid test calls](./base-reconciliation.md#which-payment-records-also-show-delivery), funds arrived for all three and the archive held separate machine-readable delivery evidence for two.
 
@@ -19,6 +19,21 @@ For one pair, three incoming transfers above 5 USDC lined up with catalog prices
 
 Removing the largest payer is a stress test. It can remove the best customer a service has. A zero in the last row means the sample cannot isolate a particular route at that price. It says nothing about whether a particular vendor delivered an order.
 
+## One candidate route and a broad customer base are separate questions
+
+A reader asked what happened to the payments excluded by the concentration check. I ran the route count on all 34 original matches. For each recipient and exact amount I counted the distinct combinations of HTTP method, host and path in the captured catalog.
+
+| Group above 1 USDC | One route | Two routes | Total USDC |
+|---|---:|---:|---:|
+| Excluded by two-way transfers | 1 | 2 | 83 |
+| Excluded only by the largest-payer check | 27 | 0 | 132 |
+| Retained after both checks | 0 | 4 | 10 |
+| All matches | 28 | 6 | 225 |
+
+Of the 27 in the middle row, 26 matched prices for credit purchases or top-ups and one matched an analyst pack. The four in the third row each fit two video routes. With just the ledger and a catalog snapshot, even a unique price match cannot tell us whether the purchase was a test, whether the same price applied at the time or how many calls used the credits.
+
+For prepaid services, I would track funded balances, completed jobs and later top-ups separately. This sample observes transfers. It cannot measure credit consumption.
+
 ## What to count separately
 
 | Question | Stronger evidence |
@@ -28,7 +43,7 @@ Removing the largest payer is a stress test. It can remove the best customer a s
 | Is the demand commercial? | A paid order with a documented origin, separate from a funded test |
 | Did a customer return? | A new paid order from that customer on another day, excluding retries |
 
-[See the example delivery report](./receipt-review.json) · [Discuss a six-case integration review](./base-reconciliation.md#a-pilot-for-an-x402-integration)
+[Check a Base USDC receipt for 0.04 USDC](https://rulebench-agents.gilmargnj.chatgpt.site/buy) · [See the example delivery report](./receipt-review.json) · [Discuss a six-case integration review](./base-reconciliation.md#a-pilot-for-an-x402-integration)
 
 ## Scope and sources
 
