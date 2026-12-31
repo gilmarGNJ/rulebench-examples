@@ -10,6 +10,8 @@ If a demo helped you ship a fix or teach a class, you can [pay what you like for
 
 [OpenAPI 3.1](https://rulebench-agents.gilmargnj.chatgpt.site/openapi.json) · [Agent guide](https://rulebench-agents.gilmargnj.chatgpt.site/llms.txt) · [Read a sample response](https://rulebench-agents.gilmargnj.chatgpt.site/examples/branch.json) · [Preview status](https://rulebench-agents.gilmargnj.chatgpt.site/status.json)
 
+**Changing French activity codes in 2027?** [Try the six supplier import cases in MCP](https://github.com/gilmarGNJ/french-supplier-mcp) or [inspect a sample response in your browser](https://rulebench-agents.gilmargnj.chatgpt.site/v1/preview/company-code/after). Run each case on both sides of 1 January. Check whether your agent keeps a warehouse’s activity code separate from its parent company’s code. All records are fictional and the MCP example runs offline.
+
 ### Try the same four cases in an MCP client
 
 [Inspect the single-file stdio server](./company-check-demo.mjs) and save a local copy. With Node.js 22, run `node company-check-demo.mjs --check` to print the expected outcomes. No packages, network access, supplier data or credentials are needed.
