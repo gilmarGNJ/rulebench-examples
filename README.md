@@ -4,6 +4,25 @@ Small, independent engineering samples built with AI assistance. The demos use s
 
 If a demo helped you ship a fix or teach a class, you can [pay what you like for the examples via PayPal](https://paypal.me/gilmarnog). The examples remain free to try. This is optional support for RuleBench Studio’s work and does not order custom work or unlock the agency editor.
 
+## Agent APIs you can buy now
+
+[Get a free quote](https://rulebench-agents.gilmargnj.chatgpt.site/buy) · [Prices and example inputs](https://rulebench-agents.gilmargnj.chatgpt.site/v1/catalog) · [Checkout availability](https://rulebench-agents.gilmargnj.chatgpt.site/v1/availability)
+
+| What the agent needs | Price per result on Base |
+|---|---:|
+| Check one French NAF 2025 successor code before updating a supplier | 0.04 USDC |
+| Check up to five proposed code changes in a batch | 0.15 USDC |
+| Match one finalized USDC transfer to a recipient and amount | 0.04 USDC |
+| Find overlapping weekday hours across two time zones, including DST | 0.02 USDC |
+
+This read-only example returns HTTP 402 and the price. It cannot authorize a payment.
+
+```sh
+curl -i 'https://rulebench-agents.gilmargnj.chatgpt.site/v1/france/naf?rev2=52.10B&proposed=52.10H'
+```
+
+Buying requires an authorized x402 v2 client with exact USDC on Base and an EIP-3009 EOA signature. Check the recipient, amount and network before approving. To recover an order, keep the same route, inputs and original signed header private. Never pay again to retry.
+
 ## French company checks for procurement and CRM agents
 
 [Explore Company Check](https://rulebench-agents.gilmargnj.chatgpt.site/) with four synthetic SIREN and SIRET examples. See how a purchasing agent can distinguish a registered office from another establishment, flag a closed site and handle a registry timeout. The examples return JSON and require no account or payment. They cannot verify a real supplier.
