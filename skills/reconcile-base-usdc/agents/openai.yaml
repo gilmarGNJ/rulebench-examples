@@ -1,0 +1,4 @@
+interface:
+  display_name: "Base USDC Reconciliation"
+  short_description: "Check what you need to match Base payments to orders"
+  default_prompt: "Use $reconcile-base-usdc to review my anonymized Base payment claims and show the price without spending."

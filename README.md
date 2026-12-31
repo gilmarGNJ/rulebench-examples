@@ -48,12 +48,14 @@ Buying requires an authorized x402 v2 client with exact USDC on Base and an EIP-
 |---|---|---:|
 | [Which of my boxes should I use?](./skills/dimensional-weight-cartons/SKILL.md) | Check the required measurements and rate coverage | 0.05 USDC |
 | [Did the import cost signal change with the origin mix?](./skills/brazil-food-imports/SKILL.md) | Check the supported codes and dates | 0.25 USDC |
+| [Can two orders claim the same Base transfer?](./skills/reconcile-base-usdc/SKILL.md) | Review settlement fields, fee splits and missing event indices | 0.20 USDC per batch or 0.04 per single receipt |
 
-Both guides contain instructions and fictional inputs only. They include no executable scripts or wallet. You can read them directly or add one to a compatible agent after reviewing it. The optional CLI installer is published by [Vercel](https://github.com/vercel-labs/skills).
+These guides contain instructions and fictional examples only. They include no executable scripts or wallet. You can read them directly or add one to a compatible agent after reviewing it. The optional CLI installer is published by [Vercel](https://github.com/vercel-labs/skills).
 
 ```sh
 npx skills add gilmarGNJ/rulebench-examples --skill dimensional-weight-cartons
 npx skills add gilmarGNJ/rulebench-examples --skill brazil-food-imports
+npx skills add gilmarGNJ/rulebench-examples --skill reconcile-base-usdc
 ```
 
 Already using AgentCash? Its [discovery tool](https://agentcash.dev/docs/tools/discover-api-endpoints) accepts the origin below. For a price check, use [check_endpoint_schema](https://agentcash.dev/docs/tools/check-endpoint-schema) with a specific URL and method. Both examples are read-only.
@@ -64,6 +66,8 @@ check_endpoint_schema({"method":"GET","url":"https://rulebench-agents.gilmargnj.
 ```
 
 The [fetch tool](https://agentcash.dev/docs/tools/fetch) can spend funds. For an approved purchase only, require the quoted recipient, USDC on Base, `paymentProtocol` set to `x402` and a numeric `maxAmount` capped at the approved price. Check [availability](https://rulebench-agents.gilmargnj.chatgpt.site/v1/availability) and client compatibility first. Stop if your client cannot enforce the limit or preserve the signed request. A quote never grants permission to spend.
+
+For an approved call, allow time for settlement. [PayAI can wait up to 100 seconds](https://docs.payai.network/x402/facilitators/capacity-and-limits). Where supported, set the AgentCash request `timeout` to `150000` milliseconds and allow the same time in the calling application. If a timeout leaves the outcome unclear, preserve the order ID and original proof privately. Stop if your client would sign again. [Contact us](https://gilmargnj.github.io/rulebench-examples/studio/en/#contact) with the order ID only.
 
 ## Sponsor a reproducible integration
 
