@@ -46,6 +46,7 @@ Buying requires an authorized x402 v2 client with exact USDC on Base and an EIP-
 
 | Start with a question | Free check | Report price |
 |---|---|---:|
+| [When can two teams hand off work across a clock change?](./skills/shared-work-hours/SKILL.md) | Confirm the fixed workday and the source calendar dates | 0.02 USDC |
 | [Which of my boxes should I use?](./skills/dimensional-weight-cartons/SKILL.md) | Check the required measurements and rate coverage | 0.05 USDC |
 | [Did the import cost signal change with the origin mix?](./skills/brazil-food-imports/SKILL.md) | Check the supported codes and dates | 0.25 USDC |
 | [Can two orders claim the same Base transfer?](./skills/reconcile-base-usdc/SKILL.md) | Review settlement fields, fee splits and missing event indices | 0.20 USDC per batch or 0.04 per single receipt |
@@ -53,6 +54,7 @@ Buying requires an authorized x402 v2 client with exact USDC on Base and an EIP-
 These guides contain instructions and fictional examples only. They include no executable scripts or wallet. You can read them directly or add one to a compatible agent after reviewing it. The optional CLI installer is published by [Vercel](https://github.com/vercel-labs/skills).
 
 ```sh
+npx skills add gilmarGNJ/rulebench-examples --skill shared-work-hours
 npx skills add gilmarGNJ/rulebench-examples --skill dimensional-weight-cartons
 npx skills add gilmarGNJ/rulebench-examples --skill brazil-food-imports
 npx skills add gilmarGNJ/rulebench-examples --skill reconcile-base-usdc

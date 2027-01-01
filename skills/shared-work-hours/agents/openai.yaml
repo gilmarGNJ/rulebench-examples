@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shared Work Hours"
+  short_description: "Compare weekday work hours across two time zones"
+  default_prompt: "Use $shared-work-hours to check whether the fixed schedule fits my handoff and show the quote without spending."
